@@ -5,10 +5,12 @@
  * high-intent keyword presence, phone call triggers, and GMB alignment.
  */
 
-const fs = require('fs');
-const path = require('path');
-const { SEO_KEYWORDS_FLAT, SEO_KEYWORD_CLUSTERS } = require('../../lib/constants.js');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { SEO_KEYWORDS_FLAT, SEO_KEYWORD_CLUSTERS } from '../../lib/constants.js';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '../..');
 
 const REQUIRED_NAP = {
@@ -126,8 +128,9 @@ function runAudit() {
   console.log('Action Item: Paste pre-drafted review replies in Google Maps dashboard to trigger fresh rank activity.\n');
 }
 
-if (require.main === module) {
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
   runAudit();
 }
 
-module.exports = { runAudit };
+export { runAudit };

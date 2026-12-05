@@ -50,7 +50,7 @@ const allFaqs = [
   {
     category: 'Self-Drive Rentals',
     q: 'What is the daily rate and security deposit for Self-Drive cars?',
-    a: 'Our self-drive sedan rentals start at ₹1,499 per day, with an irresistible flat ₹800 discount on weekly bookings. We require a 100% refundable security deposit of ₹10,000 returned immediately upon vehicle handback after inspection.',
+    a: 'Our self-drive sedan rentals start at ₹1,499 per day (7-seater Ertiga at ₹2,500/day), with a flat ₹800 discount on weekly bookings. We require a ₹15,000 refundable security deposit OR a two-wheeler with original documents parked at our Kadapa hub, with rental payable in advance at handover.',
   },
   {
     category: 'Self-Drive Rentals',

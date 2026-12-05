@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isAdminRequest } from '@/lib/adminAuth';
 import {
   getWhatsAppState,
   updateWhatsAppState,
@@ -10,6 +11,9 @@ import {
 } from '@/lib/whatsappAutomation';
 
 export async function POST(request) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const body = await request.json();
     const { action, payload } = body;

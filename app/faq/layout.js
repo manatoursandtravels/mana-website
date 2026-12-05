@@ -56,7 +56,7 @@ const faqSchemaItems = [
   },
   {
     q: 'What is the daily rate and security deposit for Self-Drive cars in Kadapa?',
-    a: 'Our self-drive sedan rentals start at ₹1,499 per day, with a flat ₹800 discount on weekly bookings. We require a 100% refundable security deposit of ₹10,000 returned immediately upon vehicle handback after inspection.',
+    a: 'Our self-drive sedan rentals start at ₹1,499 per day (7-seater Ertiga at ₹2,500/day), with a flat ₹800 discount on weekly bookings. We require a ₹15,000 refundable security deposit OR a two-wheeler with original documents parked at our Kadapa hub, with rental payable in advance at handover.',
   },
   {
     q: 'Is fuel included in MANA Self-Drive car rentals in Kadapa?',
@@ -64,7 +64,7 @@ const faqSchemaItems = [
   },
   {
     q: 'What documents are required for Self-Drive car rental in Kadapa?',
-    a: 'Valid original Indian Driving License (minimum 2 years old), Aadhaar Card or Passport, and a refundable security deposit of ₹10,000.',
+    a: 'Valid original Indian Driving License (minimum 1–2 years old), Aadhaar Card or Passport, and a ₹15,000 refundable security deposit (or Two-Wheeler collateral at our Kadapa hub).',
   },
   {
     q: 'What vehicles are available in the MANA Tours & Travels Kadapa fleet?',

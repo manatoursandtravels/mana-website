@@ -21,8 +21,8 @@ function AgreementContent() {
     regNumber: searchParams.get('reg') || '',
     handoverKm: searchParams.get('km') || '',
     fuelLevel: searchParams.get('fuel') || '100% (Full)',
-    depositAmount: searchParams.get('deposit') || '10,000',
-    tariffAmount: searchParams.get('tariff') || '2,199',
+    depositAmount: searchParams.get('deposit') || '15,000 (or 2-Wheeler)',
+    tariffAmount: searchParams.get('tariff') || '2,500',
     durationDays: searchParams.get('days') || '1',
   });
 

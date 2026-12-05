@@ -8,10 +8,10 @@
  * 4. Google Maps Q&A Seeder
  */
 
-const { runAudit } = require('./local_seo_monitor');
-const { runReviewSentinel } = require('./review_responder');
-const { runContentPublisher } = require('./content_publisher');
-const { runQaSeeder } = require('./qa_seeder');
+import { runAudit } from './local_seo_monitor.js';
+import { runReviewSentinel } from './review_responder.js';
+import { runContentPublisher } from './content_publisher.js';
+import { runQaSeeder } from './qa_seeder.js';
 
 console.clear ? console.clear() : null;
 console.log('================================================================');

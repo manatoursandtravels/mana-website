@@ -161,7 +161,7 @@ export default function SelfDriveKycPage() {
 🚘 *Vehicle:* ${verifiedRecord.carModel}
 ⛽ *Fuel Handover Level:* ${verifiedRecord.fuelLevelPercent}%
 ⏱️ *Start Odometer:* ${verifiedRecord.startOdometer} km
-🛡️ *Deposit Status:* ₹10,000 Refundable Deposit Agreed
+🛡️ *Deposit Status:* ₹15,000 Refundable Deposit / 2-Wheeler Security Agreed
 ✓ *DL & Digital Signature:* 100% Verified
 ---------------------------------------
 _Submitted via MANA Tours & Travels 2-Minute Digital Handover Portal_`;
@@ -584,7 +584,7 @@ _Submitted via MANA Tours & Travels 2-Minute Digital Handover Portal_`;
               <div className={styles.termsBox}>
                 <strong>MANA Tours &amp; Travels Self-Drive Terms:</strong>
                 <ul style={{ paddingLeft: '18px', marginTop: '6px' }}>
-                  <li>₹10,000 refundable security deposit is refunded on the spot upon vehicle handover.</li>
+                  <li>₹15,000 refundable security deposit (via UPI/Cash) OR a Two-Wheeler with original documents parked at our Kadapa hub is required; full rental is payable in advance at handover.</li>
                   <li>Customer manages fuel at their own discretion (zero fuel markup from MANA).</li>
                   <li>Vehicle is equipped with 24/7 Roadside Assistance &amp; commercial insurance.</li>
                   <li>Speed limit is governed at 80-100 km/h for your family&apos;s safety on South India highways.</li>
@@ -670,7 +670,7 @@ _Submitted via MANA Tours & Travels 2-Minute Digital Handover Portal_`;
                   <div className={styles.passDataBox}>
                     <div className={styles.passDataLabel}>Security Deposit Status</div>
                     <div className={styles.passDataValue} style={{ color: '#34D399' }}>
-                      ₹10,000 Refundable at Handover
+                      ₹15,000 Refundable / 2-Wheeler Security
                     </div>
                   </div>
                 </div>

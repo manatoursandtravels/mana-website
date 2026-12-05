@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server';
 import { recordKycSubmission, getAllKycRecords, getKycByPassId } from '@/lib/kycTracker';
+import { isAdminRequest } from '@/lib/adminAuth';
 
 export async function GET(request) {
   try {
+    if (!isAdminRequest(request)) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const { searchParams } = new URL(request.url);
     const passId = searchParams.get('passId');
 

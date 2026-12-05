@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
 import { getNewCustomerOfferStatus, recordOfferClaim } from '@/lib/offerTracker';
+import { isAdminRequest } from '@/lib/adminAuth';
 
 export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
-    const includeClaims = searchParams.get('admin') === 'true';
+    const includeClaims = searchParams.get('admin') === 'true' && isAdminRequest(request);
     const status = getNewCustomerOfferStatus();
 
     return NextResponse.json({

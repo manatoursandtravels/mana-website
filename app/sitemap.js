@@ -5,7 +5,8 @@ export default function sitemap() {
 
   const staticPages = [
     '', '/about', '/contact', '/faq', '/partner',
-    '/used-cars', '/self-drive-kyc',
+    '/used-cars', '/self-drive-kyc', '/self-drive-agreement',
+    '/partner-agreement', '/reviews', '/qr', '/review/qr',
     '/terms', '/privacy', '/cancellation',
   ];
 

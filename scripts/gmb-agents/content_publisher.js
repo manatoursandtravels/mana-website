@@ -5,6 +5,9 @@
  * to drive maximum inbound phone calls from local search and Google Maps.
  */
 
+import path from 'path';
+import { fileURLToPath } from 'url';
+
 const POST_CAMPAIGNS = [
   {
     week: 'Week 1',
@@ -121,8 +124,9 @@ function runContentPublisher() {
   console.log('💡 How to Publish: Open Google Business Profile Manager -> Tap "Add update" -> Choose "Add update" or "Add offer" -> Paste text and set button to "Call now".');
 }
 
-if (require.main === module) {
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
   runContentPublisher();
 }
 
-module.exports = { POST_CAMPAIGNS, generateWeeklyPost, runContentPublisher };
+export { POST_CAMPAIGNS, generateWeeklyPost, runContentPublisher };

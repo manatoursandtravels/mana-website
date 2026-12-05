@@ -55,12 +55,12 @@ const fleetOptions = [
     bestFor: 'Thrilling road trips, young explorers, Gandikota canyon drives & highway escapes',
   },
   {
-    name: 'Maruti Suzuki Ertiga',
+    name: 'Maruti Suzuki Ertiga VXi',
     category: 'Comfort 7-Seater MPV',
     img: '/images/fleet-ertiga-mpv.jpg',
-    specs: ['Manual', 'Diesel', '7 Seats', 'Flexible Luggage', 'Dual AC'],
-    dailyPrice: '₹2,199',
-    weeklyPrice: '₹14,593 (Save ₹800)',
+    specs: ['Manual', 'Smart Hybrid', '7 Seats', 'Flexible Luggage', 'Dual AC'],
+    dailyPrice: '₹2,500',
+    weeklyPrice: '₹16,700 (Save ₹800)',
     bestFor: 'Large families, pilgrimages, group vacations & temple circuits',
   },
   {
@@ -112,7 +112,7 @@ const selfDriveFaqs = [
   },
   {
     q: 'Is there a security deposit, and when do I get it back?',
-    a: 'Yes — a fully refundable ₹10,000 security deposit is collected at vehicle handover. The moment you return the car and it clears our quick condition check, the deposit is returned to you immediately via UPI or cash. No waiting periods, no deductions for normal wear.',
+    a: 'Yes — choose ₹15,000 refundable security deposit (via UPI/Cash) OR park a Two-Wheeler with original documents at our Kadapa hub until return. Rental charges are paid in advance at handover. The moment you return the car and it clears our quick condition check, your deposit or two-wheeler is returned immediately.',
   },
   {
     q: 'Can I take the car to Bangalore, Hyderabad, Chennai, or other states?',
@@ -207,7 +207,7 @@ export default function SelfDriveLandingPage() {
                     model: 'MPV',
                     seatingCapacity: 7,
                   },
-                  price: '2199',
+                  price: '2500',
                   priceCurrency: 'INR',
                   unitText: 'DAY',
                 },
@@ -337,7 +337,7 @@ export default function SelfDriveLandingPage() {
                 <li>Instant 2-minute digital KYC — no office visit</li>
                 <li>Doorstep vehicle delivery anywhere in Kadapa</li>
                 <li>24/7 Roadside Assistance &amp; FASTag-equipped</li>
-                <li>₹10,000 Refundable Deposit — returned on the spot</li>
+                <li>₹15,000 Refundable Deposit OR Two-Wheeler collateral at Kadapa hub</li>
               </ul>
 
               <a
@@ -509,7 +509,7 @@ export default function SelfDriveLandingPage() {
                 <li>Valid Indian Driving License (Original 4-wheeler license, min. 1 year old)</li>
                 <li>Original Aadhaar Card / Passport for identity &amp; address proof</li>
                 <li>Minimum driver age requirement of 21 years</li>
-                <li>100% Refundable Security Deposit of ₹10,000 (Refunded immediately upon return inspection)</li>
+                <li>₹15,000 Refundable Security Deposit OR Two-Wheeler with original docs at our Kadapa hub (Full rent paid in advance at handover)</li>
               </ul>
             </div>
 

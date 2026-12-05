@@ -1,7 +1,11 @@
 import { NextResponse } from 'next/server';
 import { getWhatsAppLeads, updateWhatsAppLead } from '@/lib/whatsappAutomation';
+import { isAdminRequest } from '@/lib/adminAuth';
 
-export async function GET() {
+export async function GET(request) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const leads = getWhatsAppLeads();
     return NextResponse.json({
@@ -16,6 +20,9 @@ export async function GET() {
 }
 
 export async function POST(request) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const body = await request.json();
     const { leadId, updates } = body;

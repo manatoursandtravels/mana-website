@@ -6,6 +6,9 @@
  * Includes pre-drafted responses for the 2 pending reviews on GMB dashboard.
  */
 
+import path from 'path';
+import { fileURLToPath } from 'url';
+
 const PENDING_REVIEWS = [
   {
     author: 'Recent Customer 1',
@@ -66,8 +69,9 @@ function runReviewSentinel() {
   console.log('✅ Action: Copy and paste these responses into your Google Business Profile manager under "Read reviews" to boost local ranking signals immediately.\n');
 }
 
-if (require.main === module) {
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
   runReviewSentinel();
 }
 
-module.exports = { generateReviewResponse, runReviewSentinel };
+export { generateReviewResponse, runReviewSentinel };

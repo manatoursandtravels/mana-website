@@ -1,7 +1,11 @@
 import { NextResponse } from 'next/server';
 import { getWhatsAppChats, saveWhatsAppChats } from '@/lib/whatsappAutomation';
+import { isAdminRequest } from '@/lib/adminAuth';
 
 export async function GET(request) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const { searchParams } = new URL(request.url);
     const filter = searchParams.get('category');
@@ -36,6 +40,9 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const body = await request.json();
     const { chatId, updates } = body;

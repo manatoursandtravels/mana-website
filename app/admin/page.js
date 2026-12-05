@@ -8,8 +8,7 @@ import UsedCarDetailModal from '@/components/UsedCarDetailModal';
 import WhatsAppCrmHub from '@/components/WhatsAppCrmHub';
 import styles from './admin.module.css';
 
-// Default PIN for admin access
-const DEFAULT_PIN = '9908';
+// Admin Sheet & Looker defaults (PIN verification is enforced server-side via /api/admin/auth)
 const DEFAULT_SHEET_ID = '1aW5a8lSGzkHli_ldxusS-R017-toWu7sCKAuLimFKF';
 const DEFAULT_LOOKER_URL = 'https://datastudio.google.com/embed/reporting/ccc0f5a0-3a66-4dc2-942a-3b87a6811bc2/page/yws6F';
 
@@ -31,6 +30,8 @@ function extractUrl(input) {
 export default function AdminAnalyticsDashboard() {
   const [pin, setPin] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [pinError, setPinError] = useState('');
   
   // Looker Studio & Sheet Configuration
@@ -100,10 +101,16 @@ export default function AdminAnalyticsDashboard() {
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const auth = sessionStorage.getItem('mana_admin_auth');
-      if (auth === 'true') {
-        setIsAuthenticated(true);
-      }
+      fetch('/api/admin/auth', { credentials: 'include' })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data?.authenticated) {
+            setIsAuthenticated(true);
+          }
+        })
+        .catch(() => {})
+        .finally(() => setIsCheckingAuth(false));
+
       const savedLooker = localStorage.getItem('mana_looker_studio_url');
       if (savedLooker) {
         setLookerUrl(savedLooker);
@@ -150,24 +157,37 @@ export default function AdminAnalyticsDashboard() {
     }
   }, [isAuthenticated, sheetId]);
 
-  const handlePinSubmit = (e) => {
+  const handlePinSubmit = async (e) => {
     e.preventDefault();
-    if (pin === DEFAULT_PIN || pin === '00718' || pin === '20718') {
-      setIsAuthenticated(true);
-      if (typeof window !== 'undefined') {
-        sessionStorage.setItem('mana_admin_auth', 'true');
+    if (!pin.trim()) return;
+    setIsLoggingIn(true);
+    setPinError('');
+    try {
+      const res = await fetch('/api/admin/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ pin }),
+      });
+      const data = await res.json();
+      if (res.ok && data.authenticated) {
+        setIsAuthenticated(true);
+        setPinError('');
+      } else {
+        setPinError(data.error || 'Incorrect PIN. Access denied.');
       }
-      setPinError('');
-    } else {
-      setPinError('Incorrect PIN. Please use 9908, 00718, or 20718.');
+    } catch {
+      setPinError('Unable to verify PIN right now. Please try again.');
+    } finally {
+      setIsLoggingIn(false);
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/admin/auth', { method: 'DELETE', credentials: 'include' });
+    } catch {}
     setIsAuthenticated(false);
-    if (typeof window !== 'undefined') {
-      sessionStorage.removeItem('mana_admin_auth');
-    }
     setPin('');
   };
 
@@ -216,6 +236,18 @@ export default function AdminAnalyticsDashboard() {
     );
   }, [leads]);
 
+  if (isCheckingAuth) {
+    return (
+      <div className={styles.pinGate}>
+        <div className={styles.pinCard}>
+          <div className={styles.pinLogo}>🔐</div>
+          <h1 className={styles.pinTitle}>MANA Analytics Hub</h1>
+          <p className={styles.pinSubtitle}>Verifying secure admin session...</p>
+        </div>
+      </div>
+    );
+  }
+
   if (!isAuthenticated) {
     return (
       <div className={styles.pinGate}>
@@ -227,7 +259,7 @@ export default function AdminAnalyticsDashboard() {
           <form onSubmit={handlePinSubmit}>
             <input
               type="password"
-              maxLength={6}
+              maxLength={8}
               autoFocus
               className={styles.pinInput}
               placeholder="••••"
@@ -238,13 +270,13 @@ export default function AdminAnalyticsDashboard() {
               }}
             />
             {pinError && <div className={styles.pinError}>{pinError}</div>}
-            <button type="submit" className={styles.pinBtn}>
-              Unlock Dashboard →
+            <button type="submit" disabled={isLoggingIn} className={styles.pinBtn}>
+              {isLoggingIn ? 'Verifying...' : 'Unlock Dashboard →'}
             </button>
           </form>
 
-          <div style={{ marginTop: '24px', fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)' }}>
-            Default PIN: <strong style={{ color: '#e8c97a' }}>9908</strong>
+          <div style={{ marginTop: '24px', fontSize: '0.8rem', color: 'rgba(255,255,255,0.45)' }}>
+            Protected via HTTP-Only Admin Session · Authorized Staff Only
           </div>
         </div>
       </div>
@@ -275,6 +307,9 @@ export default function AdminAnalyticsDashboard() {
             <button onClick={() => fetchSheetData()} className={styles.logoutBtn} title="Refresh Data">
               {isLoadingLeads ? '⏳ Syncing...' : '🔄 Refresh Data'}
             </button>
+            <Link href="/invoice" className={styles.logoutBtn} target="_blank" style={{ borderColor: 'rgba(201,168,76,0.45)', color: '#e8c97a' }}>
+              🧾 A4 Invoice &amp; Duty Slip
+            </Link>
             <button onClick={handleLogout} className={styles.logoutBtn}>
               🔒 Lock Hub
             </button>
@@ -555,32 +590,71 @@ export default function AdminAnalyticsDashboard() {
                             rel="noopener noreferrer"
                             style={{
                               display: 'inline-block',
-                              padding: '6px 12px',
+                              padding: '6px 10px',
                               background: '#22c55e',
                               color: '#fff',
                               borderRadius: '8px',
                               textDecoration: 'none',
-                              fontSize: '0.78rem',
+                              fontSize: '0.76rem',
                               fontWeight: 700,
                               marginRight: '6px'
                             }}
                           >
-                            💬 WhatsApp
+                            💬 WA
                           </a>
+                          <a
+                            href={`https://wa.me/${lead.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Namaste ${lead.name} garu! 🙏 Thank you for travelling with MANA Tours & Travels Kadapa. If you enjoyed your trip, please share a quick 5-star review on Google Maps — it means the world to our local team:\n👉 https://www.reviewsmart.online/r/mana-tours-travels`)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              display: 'inline-block',
+                              padding: '6px 10px',
+                              background: 'rgba(201,168,76,0.2)',
+                              color: '#e8c97a',
+                              border: '1px solid rgba(201,168,76,0.4)',
+                              borderRadius: '8px',
+                              textDecoration: 'none',
+                              fontSize: '0.76rem',
+                              fontWeight: 700,
+                              marginRight: '6px'
+                            }}
+                            title="Send 1-Tap Google Review Request"
+                          >
+                            ⭐ Review
+                          </a>
+                          <Link
+                            href={`/invoice?name=${encodeURIComponent(lead.name || '')}&phone=${encodeURIComponent(lead.phone || '')}&route=${encodeURIComponent([lead.pickup, lead.destination].filter(Boolean).join(' to '))}&service=${encodeURIComponent(lead.service || '')}`}
+                            target="_blank"
+                            style={{
+                              display: 'inline-block',
+                              padding: '6px 10px',
+                              background: 'rgba(56,189,248,0.15)',
+                              color: '#38BDF8',
+                              border: '1px solid rgba(56,189,248,0.35)',
+                              borderRadius: '8px',
+                              textDecoration: 'none',
+                              fontSize: '0.76rem',
+                              fontWeight: 700,
+                              marginRight: '6px'
+                            }}
+                            title="Generate A4 Trip Bill / Duty Slip"
+                          >
+                            🧾 Bill
+                          </Link>
                           <a
                             href={`tel:${lead.phone}`}
                             style={{
                               display: 'inline-block',
-                              padding: '6px 12px',
+                              padding: '6px 10px',
                               background: 'rgba(255,255,255,0.1)',
                               color: '#fff',
                               borderRadius: '8px',
                               textDecoration: 'none',
-                              fontSize: '0.78rem',
+                              fontSize: '0.76rem',
                               fontWeight: 700,
                             }}
                           >
-                            📞 Call
+                            📞
                           </a>
                         </td>
                       </tr>
@@ -789,16 +863,33 @@ export default function AdminAnalyticsDashboard() {
                           </span>
                         </td>
                         <td style={{ padding: '12px 10px', color: 'rgba(255,255,255,0.6)', fontSize: '0.78rem' }}>{kyc.formattedTimestamp}</td>
-                        <td style={{ padding: '12px 10px' }}>
+                        <td style={{ padding: '12px 10px', whiteSpace: 'nowrap' }}>
                           <a
                             href={`https://wa.me/91${(kyc.phone || '').replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(`Hi ${kyc.name}, this is Pavan from MANA Tours & Travels regarding your verified Self-Drive Pass ${kyc.passId}!`)}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className={styles.logoutBtn}
-                            style={{ fontSize: '0.78rem', padding: '4px 10px', textDecoration: 'none' }}
+                            style={{ fontSize: '0.76rem', padding: '4px 9px', textDecoration: 'none', marginRight: '6px' }}
                           >
-                            💬 WhatsApp
+                            💬 WA
                           </a>
+                          <a
+                            href={`https://wa.me/91${(kyc.phone || '').replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(`Namaste ${kyc.name} garu! 🙏 Hope you enjoyed driving our ${kyc.carModel}. If our service met your expectations, please leave a quick 5-star review on Google Maps:\n👉 https://www.reviewsmart.online/r/mana-tours-travels\n\nThank you for choosing MANA Tours & Travels Kadapa!`)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.logoutBtn}
+                            style={{ fontSize: '0.76rem', padding: '4px 9px', textDecoration: 'none', marginRight: '6px', borderColor: 'rgba(201,168,76,0.45)', color: '#e8c97a' }}
+                          >
+                            ⭐ Review
+                          </a>
+                          <Link
+                            href={`/invoice?mode=receipt&name=${encodeURIComponent(kyc.name || '')}&phone=${encodeURIComponent(kyc.phone || '')}&car=${encodeURIComponent(kyc.carModel || '')}&service=${encodeURIComponent('Self-Drive Rental')}&km=${encodeURIComponent(kyc.startOdometer || '')}`}
+                            target="_blank"
+                            className={styles.logoutBtn}
+                            style={{ fontSize: '0.76rem', padding: '4px 9px', textDecoration: 'none', borderColor: 'rgba(56,189,248,0.4)', color: '#38BDF8' }}
+                          >
+                            🧾 Bill
+                          </Link>
                         </td>
                       </tr>
                     ))}

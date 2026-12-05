@@ -72,15 +72,15 @@ const CATALOGUE_PACKAGES = [
   {
     id: 'self-drive-xuv',
     title: 'Mahindra XUV 3XO SUV (Stealth Black)',
-    rate: '₹2,199/day',
-    unit: '24-Hour Daily Rental (Customer Managed Fuel)',
+    rate: '₹1,999/day',
+    unit: '24-Hour Daily Rental (Advance Rent)',
     category: 'self-drive',
     desc: 'Sunroof, Twin HD Displays, Level 2 ADAS safety, free doorstep handover.',
     text: `*MANA Tours & Travels — Self-Drive XUV 3XO Reservation*\n` +
       `----------------------------------------\n` +
       `🔑 *Car:* Mahindra XUV 3XO (Stealth Black Sunroof SUV)\n` +
-      `💰 *Rental Rate:* ₹2,199/day (24 Hours)\n` +
-      `🛡️ *Deposit:* ₹10,000 (100% Refundable) or Zero-Deposit VIP Scheme\n` +
+      `💰 *Rental Rate:* ₹1,999/day (24 Hours · payable in advance)\n` +
+      `🛡️ *Deposit:* ₹15,000 (100% Refundable) OR Two-Wheeler with original docs at Kadapa hub\n` +
       `📍 *Handover:* Free Doorstep Delivery in Kadapa\n` +
       `📋 *Requirement:* Valid DL + Aadhaar card\n\n` +
       `Complete quick KYC pass online: https://www.manatoursandtravels.com/self-drive-kyc`,
@@ -99,6 +99,21 @@ const CATALOGUE_PACKAGES = [
       `🚗 *Vehicle:* Premium Highway Cruiser\n` +
       `⏱️ Express non-stop transit via Kurnool NH44.\n\n` +
       `Shall we block this vehicle for your flight schedule?`,
+  },
+  {
+    id: 'self-drive-ertiga',
+    title: 'Maruti Suzuki Ertiga VXi (7-Seater)',
+    rate: '₹2,500/day',
+    unit: '24-Hour Daily Rental (Full Rent in Advance)',
+    category: 'self-drive',
+    desc: '7-seater Smart Hybrid MPV, 250 km/day included, ₹15k deposit or 2-wheeler collateral.',
+    text: `*MANA Tours & Travels — 7-Seater Ertiga Self-Drive*\n` +
+      `----------------------------------------\n` +
+      `🚙 *Vehicle:* Maruti Suzuki Ertiga VXi (7-Seater AC)\n` +
+      `💰 *Rental Rate:* ₹2,500/day (250 km/day included · payable in advance at handover)\n` +
+      `💳 *FASTag:* Pre-installed; tolls billed at actual usage\n` +
+      `🛡️ *Deposit (Choose 1):* ₹15,000 Refundable UPI/Cash OR Two-Wheeler with original docs at Kadapa hub\n` +
+      `📋 *Quick KYC:* https://www.manatoursandtravels.com/self-drive-kyc`,
   },
 ];
 

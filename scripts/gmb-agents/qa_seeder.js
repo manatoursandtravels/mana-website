@@ -5,6 +5,9 @@
  * Profile Q&A module to intercept search queries and drive inbound calls.
  */
 
+import path from 'path';
+import { fileURLToPath } from 'url';
+
 const HIGH_INTENT_QAS = [
   {
     question: 'How do I book a cab from Kadapa to Tirupati with MANA Tours?',
@@ -56,8 +59,9 @@ function runQaSeeder() {
   console.log('This permanently displays helpful Q&As to all potential travelers searching in Kadapa!\n');
 }
 
-if (require.main === module) {
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
   runQaSeeder();
 }
 
-module.exports = { HIGH_INTENT_QAS, runQaSeeder };
+export { HIGH_INTENT_QAS, runQaSeeder };

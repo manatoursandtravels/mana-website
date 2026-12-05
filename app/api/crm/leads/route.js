@@ -1,6 +1,10 @@
 import { NextResponse } from 'next/server';
+import { isAdminRequest } from '@/lib/adminAuth';
 
 export async function GET(request) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+  }
   const { searchParams } = new URL(request.url);
   const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL;
   const sheetId = searchParams.get('sheetId') || '1aW5a8lSGzkHli_ldxusS-R017-toWu7sCKAuLimFKF';

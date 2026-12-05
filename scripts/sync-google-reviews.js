@@ -6,8 +6,9 @@
  * Runs seamlessly in GitHub Actions on a recurring cron schedule.
  */
 
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 const PLACE_ID = 'ChIJz-6hOcbQVaYRELARxZjPbrE';
 const MAPS_URL = `https://www.google.com/maps/place/?q=place_id:${PLACE_ID}`;
@@ -60,7 +61,8 @@ function detectServiceBadge(category = '', text = '') {
 async function scrapeWithPuppeteer() {
   let puppeteer;
   try {
-    puppeteer = require('puppeteer');
+    const mod = await import('puppeteer');
+    puppeteer = mod.default || mod;
   } catch (err) {
     console.warn('[ReviewSync] Puppeteer is not installed in current environment. Skipping live browser scrape.');
     return [];
@@ -245,11 +247,12 @@ async function run() {
   console.log('====================================================\n');
 }
 
-if (require.main === module) {
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
   run().catch((err) => {
     console.error('[ReviewSync] Fatal Error:', err);
     process.exit(0); // Exit cleanly so CI doesn't break
   });
 }
 
-module.exports = { run, detectCategory };
+export { run, detectCategory };
