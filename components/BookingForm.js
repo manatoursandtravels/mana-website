@@ -17,10 +17,10 @@ const SERVICE_OPTIONS = {
       'Monthly Plan (30 Days) + Free MANA T-Shirt! — ₹24,999',
     ],
     vehicles: [
-      'Executive Sedan (5 Seats)',
-      'Mahindra XUV 3XO Black Edition (Compact SUV - 5 Seats)',
-      'Maruti Ertiga MPV (7 Seats)',
-      'Toyota Innova Crysta (7 Seats)',
+      'Executive Sedan — ₹1,499/day (5 Seats)',
+      'Mahindra XUV 3XO Black Edition — ₹1,999/day (5 Seats)',
+      'Maruti Ertiga VXi MPV — ₹2,500/day (7 Seats)',
+      'Toyota Innova Crysta — ₹2,999/day (7 Seats)',
     ],
     isSelfDrive: true,
     pickupLabel: 'Handover Location in Kadapa *',
@@ -114,7 +114,8 @@ export default function BookingForm({ compact = false, defaultService = '' }) {
   const [form, setForm] = useState({
     service: defaultService || 'Self Drive',
     tripType: '🎁 First-Time Customer Deal: Flat ₹150 OFF on 1st Booking!',
-    vehicleChoice: 'Mahindra XUV 3XO Black Edition (Compact SUV - 5 Seats)',
+    vehicleChoice: 'Mahindra XUV 3XO Black Edition — ₹1,999/day (5 Seats)',
+    depositOption: '₹15,000 Refundable Deposit (UPI/Cash)',
     pickup: '',
     destination: '',
     date: '',
@@ -143,6 +144,37 @@ export default function BookingForm({ compact = false, defaultService = '' }) {
 
   const set = (field, val) => setForm((prev) => ({ ...prev, [field]: val }));
 
+  // Live Self-Drive fare calculator (based on vehicle + date span)
+  const getSelfDriveDailyRate = (v = '') => {
+    const lower = v.toLowerCase();
+    if (lower.includes('crysta') || lower.includes('innova')) return 2999;
+    if (lower.includes('ertiga')) return 2500;
+    if (lower.includes('xuv') || lower.includes('3xo')) return 1999;
+    return 1499;
+  };
+
+  const selfDriveEstimate = (() => {
+    if (!opts.isSelfDrive) return null;
+    const dailyRate = getSelfDriveDailyRate(form.vehicleChoice);
+    let days = 1;
+    if (form.date && form.returnDate) {
+      const diffMs = new Date(form.returnDate).getTime() - new Date(form.date).getTime();
+      const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+      if (Number.isFinite(diffDays) && diffDays >= 1) days = diffDays;
+    } else if (form.tripType.includes('Weekly')) {
+      days = 7;
+    } else if (form.tripType.includes('Weekend')) {
+      days = 3;
+    } else if (form.tripType.includes('Monthly')) {
+      days = 30;
+    }
+    const base = dailyRate * days;
+    const isWelcome = form.tripType.includes('Flat ₹150 OFF') || form.tripType.includes('First-Time Customer');
+    const discount = days >= 7 ? 800 : isWelcome ? 150 : 0;
+    const netTotal = Math.max(0, base - discount);
+    return { dailyRate, days, discount, netTotal };
+  })();
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!form.name || !form.phone || !form.pickup) return;
@@ -160,6 +192,10 @@ export default function BookingForm({ compact = false, defaultService = '' }) {
       }
     }
 
+    const estLabel = selfDriveEstimate
+      ? `₹${selfDriveEstimate.netTotal.toLocaleString('en-IN')} (${selfDriveEstimate.days}d × ₹${selfDriveEstimate.dailyRate.toLocaleString('en-IN')}${selfDriveEstimate.discount > 0 ? ` - ₹${selfDriveEstimate.discount} OFF` : ''})`
+      : '';
+
     // 1. Analytics
     trackFormSubmission(form.service || 'General Booking', `${form.pickup} -> ${finalDestination}`);
 
@@ -173,6 +209,8 @@ export default function BookingForm({ compact = false, defaultService = '' }) {
           destination: finalDestination,
           promoOffer,
           tshirtSize: tshirtSizeToSend,
+          estimatedPrice: estLabel,
+          notes: [form.notes, opts.isSelfDrive ? `Deposit: ${form.depositOption}` : ''].filter(Boolean).join(' | '),
           sourceUrl: typeof window !== 'undefined' ? window.location.pathname : '',
         }),
       }).catch(() => {});
@@ -185,6 +223,8 @@ export default function BookingForm({ compact = false, defaultService = '' }) {
       promoOffer,
       tshirtSize: tshirtSizeToSend,
       vehicleChoice: form.vehicleChoice,
+      estimatedPrice: estLabel,
+      depositOption: opts.isSelfDrive ? form.depositOption : null,
       pickup: form.pickup,
       destination: finalDestination,
       date: form.date,
@@ -389,10 +429,47 @@ export default function BookingForm({ compact = false, defaultService = '' }) {
               />
             </div>
           </div>
+          <div className="form-group" style={{ marginTop: '10px' }}>
+            <label className="form-label">Security Deposit Option (Returned Upon Safe Return)</label>
+            <select
+              className="form-input"
+              value={form.depositOption}
+              onChange={(e) => set('depositOption', e.target.value)}
+            >
+              <option value="₹15,000 Refundable Deposit (UPI/Cash)">
+                💳 ₹15,000 Refundable Deposit (UPI / Cash)
+              </option>
+              <option value="Two-Wheeler + Original Docs at Kadapa Hub">
+                🛵 Park Two-Wheeler + Original Docs at Kadapa Hub
+              </option>
+            </select>
+          </div>
+          {selfDriveEstimate && (
+            <div style={{
+              marginTop: '10px',
+              padding: '10px 14px',
+              borderRadius: '10px',
+              background: 'rgba(201,168,76,0.1)',
+              border: '1px solid rgba(201,168,76,0.3)',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '8px',
+              fontSize: '0.84rem',
+            }}>
+              <span style={{ color: '#e8c97a', fontWeight: 700 }}>
+                Est. Rent ({selfDriveEstimate.days}d × ₹{selfDriveEstimate.dailyRate.toLocaleString('en-IN')}{selfDriveEstimate.discount > 0 ? ` − ₹${selfDriveEstimate.discount} OFF` : ''}):
+              </span>
+              <strong style={{ color: '#ffffff', fontSize: '1.02rem' }}>
+                ₹{selfDriveEstimate.netTotal.toLocaleString('en-IN')} (Advance at Handover)
+              </strong>
+            </div>
+          )}
           <div className={styles.fuelBadge}>
-            <span>⛽ 100% Customer-Managed Fuel Policy</span>
+            <span>⛽ Customer-Managed Fuel (0% Markup)</span>
             <span>•</span>
-            <span>₹10k Refundable Deposit on Handover</span>
+            <span>₹15,000 Deposit or Two-Wheeler Security</span>
           </div>
         </div>
       ) : (

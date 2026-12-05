@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { recordOfferClaim } from '@/lib/offerTracker';
+import { saveWebsiteLead } from '@/lib/leadStore';
 
 export async function POST(request) {
   try {
@@ -69,7 +70,10 @@ export async function POST(request) {
       status: '🟡 New Lead',
     };
 
-    // 2. If Google Sheets Webhook is configured, forward lead to Google Sheet
+    // 2. Always persist lead to local/tmp store so no inquiry is dropped
+    const savedRecord = saveWebsiteLead(leadPayload);
+
+    // 3. If Google Sheets Webhook is configured, forward lead to Google Sheet
     const sheetWebhook = process.env.GOOGLE_SHEET_WEBHOOK_URL;
     if (sheetWebhook && sheetWebhook.startsWith('http')) {
       try {
@@ -84,11 +88,11 @@ export async function POST(request) {
       }
     }
 
-    // 3. Return success
+    // 4. Return success
     return NextResponse.json({
       success: true,
       message: 'Lead captured successfully',
-      lead: leadPayload,
+      lead: savedRecord,
       offerClaimInfo,
     });
   } catch (error) {
