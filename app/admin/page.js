@@ -641,6 +641,27 @@ export default function AdminAnalyticsDashboard() {
                           >
                             🧾 Bill
                           </Link>
+                          {(lead.service || '').toLowerCase().includes('partner') && (
+                            <Link
+                              href={`/partner-agreement?template=standard&owner=${encodeURIComponent(lead.name || '')}&phone=${encodeURIComponent(lead.phone || '')}&car=${encodeURIComponent(lead.pickup || '')}&reg=${encodeURIComponent((lead.destination || '').replace(/^Reg:\s*/i, ''))}`}
+                              target="_blank"
+                              style={{
+                                display: 'inline-block',
+                                padding: '6px 10px',
+                                background: 'rgba(16,185,129,0.15)',
+                                color: '#34D399',
+                                border: '1px solid rgba(16,185,129,0.35)',
+                                borderRadius: '8px',
+                                textDecoration: 'none',
+                                fontSize: '0.76rem',
+                                fontWeight: 700,
+                                marginRight: '6px'
+                              }}
+                              title="Open Pre-Filled Partner Attachment Agreement"
+                            >
+                              🤝 Agreement
+                            </Link>
+                          )}
                           <a
                             href={`tel:${lead.phone}`}
                             style={{

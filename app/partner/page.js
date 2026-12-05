@@ -158,8 +158,10 @@ export default function PartnerPage() {
     phone: '',
     vehicleMake: '',
     vehicleModel: '',
-    year: '2022',
+    year: '2023',
     regNumber: '',
+    boardType: 'Yellow Commercial (T-Board)',
+    driverMode: 'Provide Car to MANA (Self-Drive / Cab)',
     fuelType: 'Diesel',
     seats: '5 Seater Sedan',
     modelPreference: 'Full-Time Dedicated',
@@ -167,11 +169,49 @@ export default function PartnerPage() {
   });
   const [submitted, setSubmitted] = useState(false);
 
+  // Compute live partner tier based on vehicle age
+  const yearNum = parseInt(form.year, 10) || 2023;
+  const partnerTier =
+    yearNum >= 2021
+      ? {
+          code: 'TIER 1',
+          badge: '👑 Tier 1 Qualified — 70% Revenue Share',
+          desc: 'Late-model vehicles (2021–2026) qualify for our top 70/30 revenue share, weekly Monday payouts, and priority Self-Drive & Outstation dispatches.',
+          color: '#34D399',
+          bg: 'rgba(16, 185, 129, 0.12)',
+          border: 'rgba(16, 185, 129, 0.35)',
+        }
+      : yearNum >= 2017
+      ? {
+          code: 'TIER 2',
+          badge: '⚡ Tier 2 Qualified — 65% Flexible On-Demand',
+          desc: 'Well-maintained 2017–2020 cars qualify for 65% net revenue share on active trips after a 15-min mechanical & AC check at our Kadapa hub.',
+          color: '#38BDF8',
+          bg: 'rgba(56, 189, 248, 0.12)',
+          border: 'rgba(56, 189, 248, 0.35)',
+        }
+      : {
+          code: 'TIER 3',
+          badge: '🛡️ Tier 3 Economy / DCO Overflow Dispatch Only',
+          desc: 'Vehicles aged 10+ years (2012–2016) are onboarded strictly on On-Demand / Driver-Cum-Owner commission basis (no idle guarantee; owner handles mechanical wear & RC/FC compliance).',
+          color: '#FBBF24',
+          bg: 'rgba(245, 158, 11, 0.12)',
+          border: 'rgba(245, 158, 11, 0.35)',
+        };
+
+  const prefilledAgreementUrl = `/partner-agreement?template=standard&owner=${encodeURIComponent(
+    form.ownerName || 'Partner Owner'
+  )}&phone=${encodeURIComponent(form.phone || '')}&car=${encodeURIComponent(
+    `${form.vehicleMake} ${form.vehicleModel}`.trim() || 'Attached Vehicle'
+  )}&year=${encodeURIComponent(form.year)}&reg=${encodeURIComponent(
+    form.regNumber || ''
+  )}&seats=${encodeURIComponent(form.seats)}&tier=${encodeURIComponent(partnerTier.code)}`;
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
     // 1. Fire Google Analytics
-    trackFormSubmission('Fleet Partner Application', `${form.vehicleMake} ${form.vehicleModel} (${form.seats})`);
+    trackFormSubmission('Fleet Partner Application', `${form.vehicleMake} ${form.vehicleModel} (${form.year})`);
 
     // 2. Sync to API / Google Sheets in background
     try {
@@ -181,33 +221,37 @@ export default function PartnerPage() {
         body: JSON.stringify({
           name: form.ownerName,
           phone: form.phone,
-          service: 'Fleet Partner Attachment (70% Share)',
-          tripType: form.modelPreference,
+          service: `Fleet Partner Attachment (${partnerTier.code})`,
+          tripType: `${form.modelPreference} | ${form.driverMode}`,
           pickup: `${form.vehicleMake} ${form.vehicleModel} (${form.year})`,
-          destination: `Reg: ${form.regNumber}`,
+          destination: `Reg: ${form.regNumber || 'Pending'} (${form.boardType})`,
           passengers: form.seats,
-          notes: `Fuel: ${form.fuelType}. Notes: ${form.notes || ''}`,
+          notes: `Fuel: ${form.fuelType} | Board: ${form.boardType} | Mode: ${form.driverMode}${form.notes ? ` | Notes: ${form.notes}` : ''}`,
           sourceUrl: '/partner',
         }),
       }).catch(() => {});
     } catch {}
 
     const lines = [
-      '*New Vehicle Attachment Application — MANA Fleet Partner*',
+      `*New Vehicle Attachment Application (${partnerTier.code}) — MANA Fleet Partner*`,
       '',
       `*Owner Name:* ${form.ownerName}`,
       `*Phone Number:* ${form.phone}`,
-      `*Vehicle:* ${form.vehicleMake} ${form.vehicleModel} (${form.year})`,
-      `*Registration No:* ${form.regNumber}`,
+      `*Vehicle:* ${form.vehicleMake} ${form.vehicleModel} (${form.year} Model)`,
+      `*Registration No:* ${form.regNumber || 'Will share photo'}`,
+      `*Number Plate:* ${form.boardType}`,
+      `*Driver Arrangement:* ${form.driverMode}`,
       `*Fuel Type:* ${form.fuelType}`,
       `*Vehicle Type:* ${form.seats}`,
-      `*Partnership Model:* ${form.modelPreference}`,
+      `*Eligible Tier:* ${partnerTier.badge}`,
+      `*Preferred Plan:* ${form.modelPreference}`,
       form.notes ? `*Additional Notes:* ${form.notes}` : null,
+      '',
+      'Sharing RC & Insurance photos right after this message for quick 24-hour onboarding!',
     ].filter(Boolean).join('\n');
 
     window.open(`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(lines)}`, '_blank');
     setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 5000);
   };
 
   return (
@@ -450,10 +494,25 @@ export default function PartnerPage() {
                     borderRadius: 'var(--r-xl)',
                     marginBottom: '20px',
                     color: 'var(--brass-dark)',
-                    fontWeight: 700,
+                    fontWeight: 600,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '10px',
                   }}
                 >
-                  ✓ Application submitted! Pavan will personally review and WhatsApp you within 24 hours.
+                  <div>
+                    ✓ Application received! Send your <strong>RC + Insurance photos on WhatsApp</strong> for fast verification, or inspect your pre-filled agreement below:
+                  </div>
+                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                    <Link
+                      href={prefilledAgreementUrl}
+                      target="_blank"
+                      className="btn btn--primary btn--sm"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      📄 Open Pre-Filled A4 Agreement ↗
+                    </Link>
+                  </div>
                 </div>
               )}
 
@@ -485,32 +544,35 @@ export default function PartnerPage() {
 
                 <div className={styles.formRow}>
                   <div className="form-group">
-                    <label className="form-label">Vehicle Brand / Make *</label>
+                    <label className="form-label">Vehicle Make &amp; Model *</label>
                     <input
                       className="form-input"
                       type="text"
                       required
-                      placeholder="e.g. Toyota, Maruti, Hyundai"
-                      value={form.vehicleMake}
-                      onChange={(e) => setForm({ ...form, vehicleMake: e.target.value })}
-                    />
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">Car Model &amp; Year *</label>
-                    <input
-                      className="form-input"
-                      type="text"
-                      required
-                      placeholder="e.g. Etios (2022)"
+                      placeholder="e.g. Maruti Ertiga VXi / Etios"
                       value={form.vehicleModel}
                       onChange={(e) => setForm({ ...form, vehicleModel: e.target.value })}
                     />
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">Manufacturing Year *</label>
+                    <select
+                      className="form-input"
+                      value={form.year}
+                      onChange={(e) => setForm({ ...form, year: e.target.value })}
+                    >
+                      {['2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015', '2014', '2013', '2012'].map((y) => (
+                        <option key={y} value={y}>
+                          {y} Model
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 </div>
 
                 <div className={styles.formRow}>
                   <div className="form-group">
-                    <label className="form-label">Registration Number (Optional)</label>
+                    <label className="form-label">Registration Number</label>
                     <input
                       className="form-input"
                       type="text"
@@ -520,46 +582,73 @@ export default function PartnerPage() {
                     />
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Fuel Type</label>
+                    <label className="form-label">Number Plate Type</label>
                     <select
                       className="form-input"
-                      value={form.fuelType}
-                      onChange={(e) => setForm({ ...form, fuelType: e.target.value })}
+                      value={form.boardType}
+                      onChange={(e) => setForm({ ...form, boardType: e.target.value })}
                     >
-                      <option value="Diesel">Diesel</option>
-                      <option value="Petrol">Petrol</option>
-                      <option value="CNG">CNG / Hybrid</option>
-                      <option value="EV">Electric (EV)</option>
+                      <option value="Yellow Commercial (T-Board)">Yellow Commercial (T-Board)</option>
+                      <option value="Private White Board">Private White Plate</option>
                     </select>
                   </div>
                 </div>
 
                 <div className={styles.formRow}>
                   <div className="form-group">
-                    <label className="form-label">Vehicle Seating Category</label>
-                    <select
-                      className="form-input"
-                      value={form.seats}
-                      onChange={(e) => setForm({ ...form, seats: e.target.value })}
-                    >
-                      <option value="5 Seater Sedan">5 Seater Sedan (Etios, Dzire, Amaze)</option>
-                      <option value="7 Seater MPV">7 Seater MPV (Ertiga, Carens, Marazzo)</option>
-                      <option value="Luxury MPV">Luxury MPV (Innova Crysta, Hycross)</option>
-                      <option value="Tempo Traveller">Tempo Traveller (12–26 Seater)</option>
-                      <option value="Hatchback">Hatchback (Swift, i20)</option>
-                    </select>
+                    <label className="form-label">Fuel &amp; Seating Category</label>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '8px' }}>
+                      <select
+                        className="form-input"
+                        value={form.fuelType}
+                        onChange={(e) => setForm({ ...form, fuelType: e.target.value })}
+                      >
+                        <option value="Diesel">Diesel</option>
+                        <option value="Petrol">Petrol</option>
+                        <option value="CNG / Hybrid">CNG / Hybrid</option>
+                        <option value="EV">Electric</option>
+                      </select>
+                      <select
+                        className="form-input"
+                        value={form.seats}
+                        onChange={(e) => setForm({ ...form, seats: e.target.value })}
+                      >
+                        <option value="5 Seater Sedan">5 Seater Sedan</option>
+                        <option value="7 Seater MPV">7 Seater MPV (Ertiga)</option>
+                        <option value="Luxury MPV">Luxury (Innova Crysta)</option>
+                        <option value="Tempo Traveller">Tempo Traveller</option>
+                        <option value="Hatchback">Hatchback</option>
+                      </select>
+                    </div>
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Preferred Partnership Model</label>
+                    <label className="form-label">Driver &amp; Custody Mode</label>
                     <select
                       className="form-input"
-                      value={form.modelPreference}
-                      onChange={(e) => setForm({ ...form, modelPreference: e.target.value })}
+                      value={form.driverMode}
+                      onChange={(e) => setForm({ ...form, driverMode: e.target.value })}
                     >
-                      <option value="Full-Time Dedicated">Full-Time Dedicated Fleet (70% Share)</option>
-                      <option value="Flexible On-Demand">Flexible On-Demand Partner (70% Share)</option>
-                      <option value="Driver-Cum-Owner">Driver-Cum-Owner (DCO)</option>
+                      <option value="Provide Car to MANA (Self-Drive / Cab)">Attach Car to MANA Hub (No Driver Needed)</option>
+                      <option value="Own Driver / Driver-Cum-Owner">Own Driver / Driver-Cum-Owner (DCO)</option>
                     </select>
+                  </div>
+                </div>
+
+                {/* Live Tier Eligibility Banner */}
+                <div
+                  style={{
+                    padding: '12px 14px',
+                    borderRadius: '12px',
+                    background: partnerTier.bg,
+                    border: `1px solid ${partnerTier.border}`,
+                    marginBottom: '4px',
+                  }}
+                >
+                  <div style={{ color: partnerTier.color, fontWeight: 800, fontSize: '0.88rem', marginBottom: '3px' }}>
+                    {partnerTier.badge}
+                  </div>
+                  <div style={{ color: '#cbd5e1', fontSize: '0.8rem', lineHeight: 1.5 }}>
+                    {partnerTier.desc}
                   </div>
                 </div>
 

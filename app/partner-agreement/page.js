@@ -8,32 +8,56 @@ import styles from './agreement.module.css';
 
 function PartnerAgreementContent() {
   const searchParams = useSearchParams();
+  const hasCustomParams = Boolean(
+    searchParams.get('owner') ||
+      searchParams.get('car') ||
+      searchParams.get('template') === 'standard'
+  );
+  const [templateMode, setTemplateMode] = useState(
+    hasCustomParams ? 'standard' : 'ertiga'
+  );
+
+  const isStandard = templateMode === 'standard';
+  const todayDisplay = new Date().toLocaleDateString('en-GB');
 
   const [formData, setFormData] = useState({
-    refNo: searchParams.get('ref') || 'MANA/VAP/2026-27/001',
-    date: searchParams.get('date') || '14/11/2026',
-    effectiveDate: searchParams.get('effective') || '14/11/2026',
-    ownerName: searchParams.get('owner') || 'TIRUVAYIPATI SRI LAKSHMI DEVI',
-    ownerAddress: searchParams.get('address') || 'Kadapa, YSR District, Andhra Pradesh',
+    refNo:
+      searchParams.get('ref') ||
+      (hasCustomParams ? 'MANA/VAP/2026/______' : 'MANA/VAP/2026-27/001'),
+    date: searchParams.get('date') || (hasCustomParams ? todayDisplay : '14/11/2026'),
+    effectiveDate:
+      searchParams.get('effective') || (hasCustomParams ? todayDisplay : '14/11/2026'),
+    ownerName:
+      searchParams.get('owner') ||
+      (hasCustomParams ? '' : 'TIRUVAYIPATI SRI LAKSHMI DEVI'),
+    ownerAddress:
+      searchParams.get('address') || 'Kadapa, YSR District, Andhra Pradesh',
     ownerPhone: searchParams.get('phone') || '',
     ownerAadhaar: searchParams.get('aadhaar') || '',
     ownerPan: searchParams.get('pan') || '',
     bankAccount: searchParams.get('account') || '',
     bankName: searchParams.get('bank') || '',
     ifscCode: searchParams.get('ifsc') || '',
-    vehicleMake: 'Maruti Suzuki',
-    vehicleModel: 'Ertiga VXi (SHVS Smart Hybrid)',
-    seatingCapacity: '7 Seater (2 + 3 + 2)',
-    regNumber: searchParams.get('reg') || 'AP 04 Temporary / In Process',
+    vehicleMake: searchParams.get('car') ? '' : 'Maruti Suzuki',
+    vehicleModel:
+      searchParams.get('car') ||
+      (hasCustomParams ? '' : 'Ertiga VXi (SHVS Smart Hybrid)'),
+    vehicleYear: searchParams.get('year') || '2026',
+    seatingCapacity: searchParams.get('seats') || '7 Seater (2 + 3 + 2)',
+    regNumber:
+      searchParams.get('reg') ||
+      (hasCustomParams ? '' : 'AP 04 Temporary / In Process'),
     chassisNumber: searchParams.get('chassis') || '',
     engineNumber: searchParams.get('engine') || '',
     dealerInvoice: 'M.S.A. Motors Ref #224 (05/10/2026)',
     invoiceAmount: '₹12,06,000',
     extendedWarranty: '6 Years / 1,60,000 Kilometres',
     insurancePolicy: 'Comprehensive Bumper-to-Bumper (1+3 Years Zero Dep)',
-    handoverKm: searchParams.get('km') || '45 km (Showroom Delivery)',
+    handoverKm:
+      searchParams.get('km') ||
+      (hasCustomParams ? '' : '45 km (Showroom Delivery)'),
     fuelLevel: '100% (Full Tank)',
-    payoutModel: 'modelA', // modelA (70/30) | modelB (Per Day) | modelC (Monthly)
+    payoutModel: searchParams.get('tier') === 'TIER 3' ? 'modelC' : 'modelA',
     perDayAmount: '1,800',
     monthlyAmount: '42,000',
     settlementCycle: 'Weekly (Every Monday via UPI / NEFT)',
@@ -69,11 +93,21 @@ function PartnerAgreementContent() {
             🤝 Commercial Vehicle Attachment &amp; Fleet Operations Agreement
           </div>
           <div className={styles.topSubtitle}>
-            Partner: Smt. Tiruvayipati Sri Lakshmi Devi · Maruti Suzuki Ertiga VXi (7-Seater) · Effective 14 Nov 2026
+            {isStandard
+              ? `Universal Partner Contract · ${formData.ownerName || 'Custom Owner'} · ${formData.vehicleModel || 'Attached Vehicle'}`
+              : 'Partner: Smt. Tiruvayipati Sri Lakshmi Devi · Maruti Suzuki Ertiga VXi (7-Seater) · Effective 14 Nov 2026'}
           </div>
         </div>
 
         <div className={styles.topActions}>
+          <button
+            onClick={() => setTemplateMode(isStandard ? 'ertiga' : 'standard')}
+            className={styles.btnSecondary}
+            title="Switch between Ertiga Ref #001 and Custom/Blank Partner Template"
+          >
+            {isStandard ? '🚙 Switch to Ertiga #001' : '📋 Switch to Custom Partner'}
+          </button>
+
           <button
             onClick={() => setIsEditable(!isEditable)}
             className={styles.btnSecondary}
@@ -244,17 +278,35 @@ function PartnerAgreementContent() {
         {/* ══ SECTION 2: VEHICLE PARTICULARS ══ */}
         <section className={styles.sectionBlock}>
           <h3 className={styles.sectionHeading}>2. VEHICLE PARTICULARS &amp; PROVENANCE</h3>
-          <p className={styles.clausePara}>
-            The Vehicle Owner confirms absolute ownership of the brand new 7-seater MPV purchased from <strong>M.S.A. MOTORS</strong> (Authorised Maruti Suzuki Dealers) under Proforma Ref <strong>#224 dated 05/10/2026</strong> for an on-road invoice sum of <strong>₹12,06,000 / ₹12,38,548</strong>.
-          </p>
+          {isStandard ? (
+            <p className={styles.clausePara}>
+              The Vehicle Owner confirms lawful ownership and valid RC, Tax, Fitness Certificate (FC), and Comprehensive Insurance for the vehicle specified below, and warrants that mechanical wear, periodic engine/clutch servicing, and breakdown repairs remain strictly the Owner&rsquo;s asset responsibility.
+            </p>
+          ) : (
+            <p className={styles.clausePara}>
+              The Vehicle Owner confirms absolute ownership of the brand new 7-seater MPV purchased from <strong>M.S.A. MOTORS</strong> (Authorised Maruti Suzuki Dealers) under Proforma Ref <strong>#224 dated 05/10/2026</strong> for an on-road invoice sum of <strong>₹12,06,000 / ₹12,38,548</strong>.
+            </p>
+          )}
 
           <table className={styles.dataTable}>
             <tbody>
               <tr>
                 <td className={styles.tdLabel}>Make &amp; Model</td>
-                <td className={styles.tdVal}><strong>Maruti Suzuki Ertiga VXi (SHVS Smart Hybrid)</strong></td>
-                <td className={styles.tdLabel}>Seating Capacity</td>
-                <td className={styles.tdVal}><strong>7 Persons (2 + 3 + 2)</strong></td>
+                <td className={styles.tdVal}>
+                  {isEditable ? (
+                    <input
+                      type="text"
+                      value={formData.vehicleModel}
+                      placeholder="Vehicle Make & Model"
+                      onChange={(e) => setFormData({ ...formData, vehicleModel: e.target.value })}
+                      className={styles.inlineInput}
+                    />
+                  ) : (
+                    <strong>{`${formData.vehicleMake} ${formData.vehicleModel}`.trim() || '___________________________'}</strong>
+                  )}
+                </td>
+                <td className={styles.tdLabel}>Seating / Year</td>
+                <td className={styles.tdVal}><strong>{formData.seatingCapacity} {isStandard ? `(${formData.vehicleYear})` : ''}</strong></td>
               </tr>
               <tr>
                 <td className={styles.tdLabel}>Registration No.</td>
@@ -267,11 +319,11 @@ function PartnerAgreementContent() {
                       className={styles.inlineInput}
                     />
                   ) : (
-                    formData.regNumber
+                    formData.regNumber || '___________________________'
                   )}
                 </td>
-                <td className={styles.tdLabel}>Dealer Invoice Ref</td>
-                <td className={styles.tdVal}>{formData.dealerInvoice}</td>
+                <td className={styles.tdLabel}>{isStandard ? 'FC / PUC Status' : 'Dealer Invoice Ref'}</td>
+                <td className={styles.tdVal}>{isStandard ? 'Verified Valid on Parivahan' : formData.dealerInvoice}</td>
               </tr>
               <tr>
                 <td className={styles.tdLabel}>Engine No.</td>
@@ -304,10 +356,10 @@ function PartnerAgreementContent() {
                 </td>
               </tr>
               <tr>
-                <td className={styles.tdLabel}>Extended Warranty</td>
-                <td className={styles.tdVal}><strong>6 Years / 1,60,000 KM Covered</strong></td>
+                <td className={styles.tdLabel}>{isStandard ? 'Roadworthiness / Fitness' : 'Extended Warranty'}</td>
+                <td className={styles.tdVal}><strong>{isStandard ? 'Inspected & Roadworthy (Owner Responsibility)' : '6 Years / 1,60,000 KM Covered'}</strong></td>
                 <td className={styles.tdLabel}>Insurance Coverage</td>
-                <td className={styles.tdVal}><strong>1+3 Yrs Zero Dep / Bumper-to-Bumper</strong></td>
+                <td className={styles.tdVal}><strong>{isStandard ? 'Valid Active Policy on File' : '1+3 Yrs Zero Dep / Bumper-to-Bumper'}</strong></td>
               </tr>
               <tr>
                 <td className={styles.tdLabel}>Handover Odometer</td>
@@ -389,9 +441,26 @@ function PartnerAgreementContent() {
               </div>
               <div style={{ fontSize: '0.82rem', color: '#475569', lineHeight: 1.5 }}>
                 • Fixed <strong>₹{formData.perDayAmount} per active rental day</strong> credited to Owner.<br />
-                • Customer pays ₹2,500/day; Operator manages operational overhead and customer service.
+                • Operator manages operational overhead and customer service.
               </div>
             </div>
+
+            {isStandard && (
+              <div style={{
+                border: formData.payoutModel === 'modelC' ? '2px solid #C9A84C' : '1px solid #CBD5E1',
+                borderRadius: '10px',
+                padding: '14px',
+                background: formData.payoutModel === 'modelC' ? '#FFFBEB' : '#FFFFFF'
+              }}>
+                <div style={{ fontWeight: 800, color: '#1E293B', marginBottom: '4px' }}>
+                  🛡️ MODEL C: TIER-3 ECONOMY / DCO OVERFLOW (60/40)
+                </div>
+                <div style={{ fontSize: '0.82rem', color: '#475569', lineHeight: 1.5 }}>
+                  • <strong>60% Owner / 40% MANA</strong> (or agreed per-trip DCO margin) on active trips only.<br />
+                  • Zero idle guarantee; Owner covers 100% mechanical &amp; breakdown rescue liability.
+                </div>
+              </div>
+            )}
           </div>
 
           <p className={styles.clausePara}>
