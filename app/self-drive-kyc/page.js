@@ -697,6 +697,13 @@ _Submitted via MANA Tours & Travels 2-Minute Digital Handover Portal_`;
                   <span>💬 Send Verified Pass to Pavan on WhatsApp</span>
                 </a>
 
+                <Link
+                  href={`/self-drive-agreement?ref=${encodeURIComponent(verifiedRecord.passId || '')}&name=${encodeURIComponent(verifiedRecord.name || '')}&phone=${encodeURIComponent(verifiedRecord.phone || '')}&dl=${encodeURIComponent(verifiedRecord.dlNumber || '')}&car=${encodeURIComponent(verifiedRecord.carModel || '')}&km=${encodeURIComponent(verifiedRecord.startOdometer || '')}&fuel=${encodeURIComponent(`${verifiedRecord.fuelLevelPercent ?? 100}%`)}`}
+                  className={styles.printPassBtn}
+                >
+                  📄 Pre-Filled A4 Agreement
+                </Link>
+
                 <button
                   type="button"
                   onClick={() => window.print()}

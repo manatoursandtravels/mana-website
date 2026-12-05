@@ -384,15 +384,15 @@ export default function AdminAnalyticsDashboard() {
           <div className={styles.kpiCard}>
             <div className={styles.kpiIcon}>👥</div>
             <div className={styles.kpiLabel}>Total CRM Inquiries</div>
-            <div className={styles.kpiValue}>{leads.length > 0 ? `${leads.length}` : '2 (Live)'}</div>
-            <div className={styles.kpiChange}>⚡ Real-Time Google Sheet Sync</div>
+            <div className={styles.kpiValue}>{leads.length}</div>
+            <div className={styles.kpiChange}>⚡ Unified Website + Sheet + WA CRM</div>
           </div>
 
           <div className={styles.kpiCard}>
             <div className={styles.kpiIcon}>🎁</div>
             <div className={styles.kpiLabel}>New Customer Promo</div>
             <div className={styles.kpiValue}>
-              {promoStatus ? `${promoStatus.totalClaimed} / ${promoStatus.maxClaims}` : '0 / 50'}
+              {promoStatus ? `${promoStatus.totalClaimed} / ${promoStatus.maxClaims}` : '0 / 100'}
             </div>
             <div className={styles.kpiChange}>
               {promoStatus?.isExpired
@@ -882,6 +882,15 @@ export default function AdminAnalyticsDashboard() {
                           >
                             ⭐ Review
                           </a>
+                          <Link
+                            href={`/self-drive-agreement?ref=${encodeURIComponent(kyc.passId || '')}&name=${encodeURIComponent(kyc.name || '')}&phone=${encodeURIComponent(kyc.phone || '')}&dl=${encodeURIComponent(kyc.dlNumber || '')}&car=${encodeURIComponent(kyc.carModel || '')}&km=${encodeURIComponent(kyc.startOdometer || '')}&fuel=${encodeURIComponent(`${kyc.fuelLevelPercent ?? 100}%`)}`}
+                            target="_blank"
+                            className={styles.logoutBtn}
+                            style={{ fontSize: '0.76rem', padding: '4px 9px', textDecoration: 'none', marginRight: '6px', borderColor: 'rgba(16,185,129,0.45)', color: '#34D399' }}
+                            title="Open Pre-Filled A4 Rental Agreement"
+                          >
+                            📄 Agreement
+                          </Link>
                           <Link
                             href={`/invoice?mode=receipt&name=${encodeURIComponent(kyc.name || '')}&phone=${encodeURIComponent(kyc.phone || '')}&car=${encodeURIComponent(kyc.carModel || '')}&service=${encodeURIComponent('Self-Drive Rental')}&km=${encodeURIComponent(kyc.startOdometer || '')}`}
                             target="_blank"

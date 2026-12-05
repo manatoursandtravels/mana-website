@@ -23,24 +23,37 @@ const VEHICLES = [
 ];
 
 export default function FareCalculator() {
+  const [lang, setLang] = useState('en'); // 'en' | 'te'
   const [routeId, setRouteId] = useState('tirupati');
   const [tripType, setTripType] = useState('oneWay');
   const [vehicleId, setVehicleId] = useState('sedan');
 
+  const isTe = lang === 'te';
   const selectedRoute = ROUTES.find((r) => r.id === routeId) || ROUTES[0];
   const selectedVehicle = VEHICLES.find((v) => v.id === vehicleId) || VEHICLES[0];
 
   const handleWhatsAppBooking = () => {
-    const lines = [
-      '*Custom Trip Estimation Request — MANA Tours & Travels*',
-      '',
-      `*Destination Route:* Kadapa ↔ ${selectedRoute.name}`,
-      `*Trip Type:* ${tripType === 'oneWay' ? 'One Way Drop' : 'Round Trip'}`,
-      `*Vehicle Required:* ${selectedVehicle.name} (${selectedVehicle.models} · ${selectedVehicle.capacity})`,
-      `*Estimated Distance:* ${selectedRoute.distance}`,
-      '',
-      'Namaskaram Pavan garu, I have selected my trip requirements above. Please share your best discounted fare estimate and confirm vehicle availability.',
-    ].join('\n');
+    const lines = isTe
+      ? [
+          '*ప్రయాణ కొటేషన్ అభ్యర్థన — MANA Tours & Travels*',
+          '',
+          `*రూట్:* కడప ↔ ${selectedRoute.name}`,
+          `*ట్రిప్ రకం:* ${tripType === 'oneWay' ? 'వన్ వే డ్రాప్ (One Way)' : 'రౌండ్ ట్రిప్ (Round Trip)'}`,
+          `*వాహనం:* ${selectedVehicle.name} (${selectedVehicle.models} · ${selectedVehicle.capacity})`,
+          `*అంచనా దూరం:* ${selectedRoute.distance}`,
+          '',
+          'నమస్కారం పవన్ గారు, నా ట్రిప్ వివరాలకు బెస్ట్ డిస్కౌంట్ ధర మరియు వాహనం అందుబాటు తెలియజేయండి.',
+        ].join('\n')
+      : [
+          '*Custom Trip Estimation Request — MANA Tours & Travels*',
+          '',
+          `*Destination Route:* Kadapa ↔ ${selectedRoute.name}`,
+          `*Trip Type:* ${tripType === 'oneWay' ? 'One Way Drop' : 'Round Trip'}`,
+          `*Vehicle Required:* ${selectedVehicle.name} (${selectedVehicle.models} · ${selectedVehicle.capacity})`,
+          `*Estimated Distance:* ${selectedRoute.distance}`,
+          '',
+          'Namaskaram Pavan garu, I have selected my trip requirements above. Please share your best discounted fare estimate and confirm vehicle availability.',
+        ].join('\n');
 
     window.open(`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(lines)}`, '_blank');
   };
@@ -51,11 +64,65 @@ export default function FareCalculator() {
         <div className={styles.calcTitleWrap}>
           <div className={styles.calcIcon}>⚡</div>
           <div>
-            <h3 className={styles.calcTitle}>Instant Route &amp; Travel Estimator</h3>
-            <p className={styles.calcSubtitle}>Select your destination and vehicle to get our best custom rate estimate</p>
+            <h3 className={styles.calcTitle}>
+              {isTe ? 'తక్షణ రూట్ & ట్రావెల్ ఎస్టిమేటర్' : 'Instant Route & Travel Estimator'}
+            </h3>
+            <p className={styles.calcSubtitle}>
+              {isTe
+                ? 'మీ గమ్యస్థానం మరియు వాహనాన్ని ఎంచుకుని బెస్ట్ రేట్ పొందండి'
+                : 'Select your destination and vehicle to get our best custom rate estimate'}
+            </p>
           </div>
         </div>
-        <span className={styles.calcBadge}>Guaranteed Best Rates</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <div
+            role="group"
+            aria-label="Language switch"
+            style={{
+              display: 'inline-flex',
+              borderRadius: '9999px',
+              padding: '3px',
+              background: 'rgba(255,255,255,0.06)',
+              border: '1px solid rgba(229,192,123,0.35)',
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              style={{
+                padding: '4px 10px',
+                borderRadius: '9999px',
+                border: 'none',
+                fontSize: '0.75rem',
+                fontWeight: 800,
+                cursor: 'pointer',
+                background: !isTe ? '#e5c07b' : 'transparent',
+                color: !isTe ? '#07090e' : '#cbd5e1',
+              }}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('te')}
+              style={{
+                padding: '4px 10px',
+                borderRadius: '9999px',
+                border: 'none',
+                fontSize: '0.75rem',
+                fontWeight: 800,
+                cursor: 'pointer',
+                background: isTe ? '#e5c07b' : 'transparent',
+                color: isTe ? '#07090e' : '#cbd5e1',
+              }}
+            >
+              తెలుగు
+            </button>
+          </div>
+          <span className={styles.calcBadge}>
+            {isTe ? 'బెస్ట్ రేట్ గ్యారంటీ' : 'Guaranteed Best Rates'}
+          </span>
+        </div>
       </div>
 
       {/* Selectors Grid */}
@@ -167,7 +234,7 @@ export default function FareCalculator() {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
               <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
             </svg>
-            <span>Call for Best Rate: {BUSINESS.phone.pavanDisplay}</span>
+            <span>{isTe ? '📞 బెస్ట్ రేట్ కోసం కాల్ చేయండి: ' : 'Call for Best Rate: '}{BUSINESS.phone.pavanDisplay}</span>
           </a>
 
           <button
@@ -180,7 +247,7 @@ export default function FareCalculator() {
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
               <path d="M12 0C5.373 0 0 5.373 0 12c0 2.116.553 4.103 1.522 5.831L.057 23.428l5.763-1.51A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.922 0-3.71-.522-5.241-1.428l-.376-.223-3.892 1.02 1.038-3.79-.246-.39A9.818 9.818 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z" />
             </svg>
-            <span>Ask for Best Rate on WhatsApp</span>
+            <span>{isTe ? 'WhatsApp లో తెలుగు కొటేషన్ పొందండి' : 'Ask for Best Rate on WhatsApp'}</span>
           </button>
         </div>
       </div>

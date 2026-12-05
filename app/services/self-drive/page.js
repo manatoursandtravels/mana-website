@@ -527,7 +527,23 @@ export default function SelfDriveLandingPage() {
           </div>
 
           <div style={{
-            marginTop: '28px',
+            marginTop: '24px',
+            background: 'rgba(11, 27, 61, 0.55)',
+            border: '1px solid rgba(229, 192, 123, 0.28)',
+            borderRadius: 'var(--r-xl)',
+            padding: '18px 24px',
+          }}>
+            <div style={{ color: 'var(--brass-light)', fontWeight: 800, fontSize: '0.98rem', marginBottom: '6px' }}>
+              🇮🇳 తెలుగులో ముఖ్య వివరాలు (Self-Drive Quick Guide)
+            </div>
+            <p style={{ margin: 0, color: 'var(--charcoal-300)', fontSize: '0.88rem', lineHeight: 1.65 }}>
+              సెడాన్ కార్లు రోజుకు ₹1,499 నుండి, 7-సీటర్ మారుతి ఎర్టిగా ₹2,500/రోజుకు లభిస్తాయి (రోజుకు 250 కి.మీ ఉచితం).
+              వాహనం తీసుకునే సమయంలో పూర్తి అద్దె అడ్వాన్స్ మరియు ₹15,000 రిఫండబుల్ సెక్యూరిటీ డిపాజిట్ (లేదా ఒరిజినల్ డాక్యుమెంట్లతో టూ-వీలర్ సెక్యూరిటీ) ఇవ్వాలి. ఫాస్టాగ్ మరియు ఫ్యూయల్ వినియోగదారులదే.
+            </p>
+          </div>
+
+          <div style={{
+            marginTop: '18px',
             background: 'var(--obsidian-surface)',
             border: '1px solid var(--brass-border)',
             borderRadius: 'var(--r-xl)',
