@@ -159,7 +159,7 @@ export default function Header() {
               className={`${styles.navLink} ${styles.selfDriveNavLink} ${pathname === '/services/self-drive' ? styles.navLinkActive : ''}`}
               id="header-self-drive"
             >
-              <span><span aria-hidden="true">🔑</span> Self Drive</span>
+              <span>Self Drive</span>
               <span className={styles.navBadge}>₹1,499/d</span>
             </Link>
 
@@ -203,7 +203,7 @@ export default function Header() {
                 }
               }}
             >
-              Book Now
+              Reserve
             </a>
             <button
               className={`${styles.hamburger} ${menuOpen ? styles.hamburgerOpen : ''}`}

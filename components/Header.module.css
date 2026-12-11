@@ -53,18 +53,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 4px 14px;
-  background: #FFFFFF;
-  border-radius: var(--r-pill);
-  border: 1.5px solid rgba(229, 192, 123, 0.55);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 14px rgba(229, 192, 123, 0.2);
-  transition: all var(--dur-base) var(--ease-luxury);
+  padding: 4px 11px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  transition: transform var(--dur-fast) var(--ease-out-quad), border-color var(--dur-fast);
 }
 
 .logo:hover .logoImgWrap {
-  transform: translateY(-1px) scale(1.02);
+  transform: translateY(-1px);
   border-color: var(--brass);
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.6), 0 0 22px rgba(229, 192, 123, 0.35);
 }
 
 /* ─── Nav ─── */
@@ -144,16 +143,16 @@
 .navBadge {
   display: inline-flex;
   align-items: center;
-  font-family: var(--font-body);
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  background: linear-gradient(135deg, var(--brass) 0%, var(--brass-dark) 100%);
-  color: #07090E;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: rgba(212, 178, 106, 0.14);
+  color: var(--brass-light);
+  border: 1px solid rgba(212, 178, 106, 0.32);
   padding: 2px 7px;
   border-radius: var(--r-pill);
-  box-shadow: 0 2px 8px rgba(229, 192, 123, 0.35);
-  transition: transform var(--dur-fast);
+  transition: transform var(--dur-fast), background var(--dur-fast);
   white-space: nowrap;
 }
 

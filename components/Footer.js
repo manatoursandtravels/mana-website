@@ -17,9 +17,12 @@ const popularRoutes = [
 
 const companyLinks = [
   { label: 'About MANA Tours', href: '/about' },
-  { label: 'Certified Used Cars', href: '/used-cars', highlight: '🔥 5 in Stock' },
+  { label: 'Certified Used Cars', href: '/used-cars', highlight: '5 in Stock' },
   { label: 'Self Drive Rentals (₹1,499/d)', href: '/services/self-drive', highlight: '₹800 OFF' },
+  { label: '2-Min Self-Drive KYC', href: '/self-drive-kyc' },
+  { label: 'Rental & Partner Agreements', href: '/self-drive-agreement' },
   { label: 'Partner Program (70% Share)', href: '/partner', highlight: 'Earn ₹50k+' },
+  { label: 'Verified Customer Reviews', href: '/reviews' },
   { label: 'Contact Executive Desk', href: '/contact' },
   { label: 'Frequently Asked Questions', href: '/faq' },
 ];
@@ -135,7 +138,7 @@ export default function Footer() {
                   <span>5.0 · Google Verified Profile ↗</span>
                 </a>
                 <div className={styles.permitBadge}>
-                  <span>🛡️ All-India Commercial Permits</span>
+                  <span>All-India Commercial Permits &amp; FASTag</span>
                 </div>
               </div>
             </div>

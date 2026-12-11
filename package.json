@@ -9,7 +9,8 @@
     "gmb:agents": "node scripts/gmb-agents/run-agents.js",
     "gmb:audit": "node scripts/gmb-agents/local_seo_monitor.js",
     "reviews:sync": "node scripts/sync-google-reviews.js",
-    "wa:gateway": "node scripts/whatsapp-gateway/gateway.mjs"
+    "wa:gateway": "node scripts/whatsapp-gateway/gateway.mjs",
+    "docs:pdf": "node scripts/build-docs-pdf.mjs"
   },
   "dependencies": {
     "@whiskeysockets/baileys": "^7.0.0-rc14",

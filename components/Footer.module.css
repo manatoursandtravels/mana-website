@@ -32,20 +32,19 @@
 
 .ctaCard {
   position: relative;
-  border-radius: var(--r-3xl);
-  background: radial-gradient(ellipse at 50% 0%, #162032 0%, #0B0F17 65%, #07090E 100%);
-  padding: clamp(32px, 4.5vw, 48px) clamp(24px, 4vw, 56px);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), 0 0 24px rgba(229, 192, 123, 0.2);
+  border-radius: var(--r-2xl);
+  background: linear-gradient(145deg, #131822 0%, #0D1017 100%);
+  padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
   overflow: hidden;
-  border: 1.5px solid rgba(229, 192, 123, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .ctaCardBgMesh {
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(circle at 90% 10%, rgba(229, 192, 123, 0.22) 0%, transparent 45%),
-    radial-gradient(circle at 10% 90%, rgba(255, 255, 255, 0.06) 0%, transparent 45%);
+    radial-gradient(circle at 92% 12%, rgba(212, 178, 106, 0.12) 0%, transparent 45%);
   pointer-events: none;
 }
 
@@ -124,23 +123,22 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 26px;
-  background: linear-gradient(135deg, #FFF0D0 0%, #E5C07B 45%, #D4AF37 100%);
-  color: #07090E !important;
+  padding: 13px 24px;
+  background: #DFBE76;
+  color: #090B0E !important;
   font-family: var(--font-display);
   font-size: var(--text-sm);
   font-weight: 800;
   letter-spacing: 0.02em;
   border-radius: var(--r-pill);
   text-decoration: none;
-  box-shadow: 0 4px 16px rgba(229, 192, 123, 0.4);
-  transition: all var(--dur-base) var(--ease-luxury);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  transition: transform var(--dur-fast) var(--ease-out-quad), background var(--dur-fast);
 }
 
 .ctaPhoneBtn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(229, 192, 123, 0.6);
-  background: linear-gradient(135deg, #FFFFFF 0%, #FFF0D0 45%, #E5C07B 100%);
+  transform: translateY(-1px);
+  background: #EBD091;
 }
 
 .ctaWhatsAppBtn {
@@ -198,18 +196,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 18px;
-  background: #FFFFFF;
-  border-radius: var(--r-pill);
-  border: 1.5px solid rgba(229, 192, 123, 0.45);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 16px rgba(229, 192, 123, 0.15);
-  transition: all var(--dur-base) var(--ease-luxury);
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  transition: transform var(--dur-fast) var(--ease-out-quad), border-color var(--dur-fast);
 }
 
 .footerLogoAnchor:hover .logoDisplayWrap {
-  transform: translateY(-2px) scale(1.02);
+  transform: translateY(-1px);
   border-color: var(--brass);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 22px rgba(229, 192, 123, 0.35);
 }
 
 .brandTagline {

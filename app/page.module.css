@@ -119,24 +119,48 @@
   font-size: var(--text-hero);
   font-weight: 800;
   letter-spacing: -0.035em;
-  line-height: 1.06;
+  line-height: 1.05;
 }
 
 .heroH1Line1 {
   display: inline-block;
   color: #FFFFFF;
-  font-weight: 900;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.7);
+  font-weight: 800;
 }
 
-.heroH1Line2 {
+.heroH1Serif {
   display: inline-block;
-  background: linear-gradient(135deg, #FFFFFF 0%, #FFF0D0 25%, #E5C07B 65%, #D4AF37 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 2px 20px rgba(229, 192, 123, 0.45));
-  font-weight: 900;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--brass-light);
+  font-size: 1.08em;
+  letter-spacing: -0.01em;
+}
+
+.editorialHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: clamp(32px, 4.5vw, 52px);
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 24px;
+}
+
+.editorialHeader h2 {
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+
+.editorialLead {
+  max-width: 440px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #94A3B8;
 }
 
 .heroP {
@@ -366,13 +390,13 @@
 }
 
 .statNum {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(2rem, 3vw, 2.7rem);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+  font-variant-numeric: tabular-nums;
   color: var(--brass-light);
   line-height: 1;
-  letter-spacing: -0.025em;
-  text-shadow: 0 0 16px rgba(229, 192, 123, 0.35);
+  letter-spacing: -0.02em;
 }
 
 .statLabel {
@@ -661,9 +685,136 @@
   transform: scale(0.988);
 }
 
-.sdtIcon {
-  font-size: 2rem;
-  line-height: 1;
+.sdtCode {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--brass);
+}
+
+/* Directory Service Cards */
+.dirCard {
+  background: #12161F;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--r-xl);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-out-quad), border-color var(--dur-fast), background var(--dur-fast);
+}
+
+.dirCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 178, 106, 0.42);
+  background: #171C27;
+}
+
+.dirCard:active {
+  transform: scale(0.988);
+}
+
+.dirTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.dirNum {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.dirTag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--brass-light);
+  background: rgba(212, 178, 106, 0.1);
+  border: 1px solid rgba(212, 178, 106, 0.25);
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+}
+
+.dirTitle {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.dirDesc {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #94A3B8;
+  flex: 1;
+}
+
+.dirFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  margin-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brass);
+}
+
+.whyNum {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--brass);
+  letter-spacing: 0.08em;
+}
+
+.conciergeCard {
+  background: #12161F;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--r-2xl);
+  padding: clamp(28px, 4.5vw, 52px);
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.conciergeLeft h2 {
+  font-size: var(--text-3xl);
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+
+.conciergeSub {
+  color: #94A3B8;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  margin-bottom: 24px;
+  max-width: 540px;
+}
+
+.conciergeActions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.agreementTextLink {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brass);
+  margin-top: 4px;
+}
+
+.agreementTextLink:hover {
+  text-decoration: underline;
 }
 
 .sdtTitle {
@@ -1734,47 +1885,46 @@
 }
 
 .bookingCallBox {
-  margin-top: 36px;
-  background: rgba(16, 22, 34, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: var(--r-2xl);
-  padding: 28px 30px;
-  border: 1.5px solid rgba(255, 255, 255, 0.08);
-  border-top: 1.5px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  background: #0B0E14;
+  border-radius: var(--r-xl);
+  padding: 24px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
 .bookingCallTitle {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.05rem;
-  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass);
 }
 
 .bookingPhone {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.15rem;
-  color: var(--brass);
-  transition: opacity var(--dur-fast);
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: #FFFFFF;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: color var(--dur-fast);
 }
 
-.bookingPhone span {
+.bookingPhone small {
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: 0.88rem;
+  font-size: 0.8rem;
   color: #94A3B8;
 }
 
 .bookingPhone:hover {
-  opacity: 0.85;
+  color: var(--brass-light);
 }
 
 .bookingFormWrap {
@@ -1803,6 +1953,7 @@
   .ratesGrid { grid-template-columns: 1fr; gap: 20px; }
   .whyGrid { grid-template-columns: repeat(2, 1fr); }
   .bookingInner { grid-template-columns: 1fr; }
+  .conciergeCard { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 768px) {

@@ -14,25 +14,22 @@
    1. INTERACTIVE DARK VIRTUAL SHOWROOM CONSOLE
    ═══════════════════════════════════════════════════════════════════ */
 .showroomConsole {
-  background: radial-gradient(ellipse at 50% 0%, #161F30 0%, #0B0F17 60%, #07090E 100%);
-  border: 1.5px solid rgba(229, 192, 123, 0.32);
-  border-top: 2px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--r-3xl);
+  background: #11151E;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--r-2xl);
   overflow: hidden;
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.8), 0 0 32px rgba(229, 192, 123, 0.15);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
   position: relative;
 }
 
-/* Atmospheric Horizon Glow */
 .showroomConsole::before {
   content: '';
   position: absolute;
   top: 0;
-  left: 20%;
-  right: 20%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--brass), var(--brass-light), transparent);
-  box-shadow: 0 0 16px var(--brass);
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(212, 178, 106, 0.55), transparent);
 }
 
 /* Vehicle Selector Tabs */

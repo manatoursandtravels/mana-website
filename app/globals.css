@@ -1,22 +1,21 @@
 /* ═══════════════════════════════════════════════════════════════════
-   MANA TOURS & TRAVELS — Obsidian & Champagne Gold Luxury Theme v5.0
-   Direction A: Ultra-Luxury Exotic Mobility (Turo / Sixt Exotic Vibe)
-   Deep Obsidian Carbon · Liquid Champagne Gold · Frosted Smoky Glass
+   MANA TOURS & TRAVELS — Editorial Obsidian & Brushed Champagne v6.0
+   Architectural Automotive Luxury · Crisp Hairlines · High-Contrast Type
    ═══════════════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
   color-scheme: dark;
 
-  /* ── Deep Obsidian & Midnight Carbon Surfaces ── */
-  --obsidian-base:   #07090E;   /* Deepest obsidian carbon canvas */
-  --obsidian-surface:#0B0F17;   /* Elevated surface / section alt */
-  --obsidian-card:   #101622;   /* Smoky frosted glass card base */
-  --obsidian-card-hi:#161E2E;   /* Elevated interactive card */
-  --obsidian-border: rgba(255, 255, 255, 0.08); /* Crisp 1px hairline border */
-  --obsidian-border-hi: rgba(229, 192, 123, 0.45); /* Champagne gold border on hover */
-  --obsidian-glow:   rgba(229, 192, 123, 0.25);
+  /* ── Deep Carbon & Architectural Slate Surfaces ── */
+  --obsidian-base:   #090B0E;
+  --obsidian-surface:#0F1218;
+  --obsidian-card:   #141821;
+  --obsidian-card-hi:#1A1F2B;
+  --obsidian-border: rgba(255, 255, 255, 0.08);
+  --obsidian-border-hi: rgba(212, 178, 106, 0.42);
+  --obsidian-glow:   rgba(212, 178, 106, 0.14);
 
   /* ── Backward-Compatible Surface Aliases (Map to Obsidian) ── */
   --pearl-bg:        var(--obsidian-base);
@@ -36,14 +35,14 @@
   --charcoal-400:    #475569;   /* Subtle borders & ghost text */
   --charcoal-100:    #1E293B;   /* Dark divider line */
 
-  /* ── Liquid Champagne Gold & Amber Accents ── */
-  --brass:           #E5C07B;   /* Liquid Champagne Gold */
-  --brass-dark:      #D4AF37;   /* Rich warm gold */
-  --brass-light:     #F7E7C4;   /* Glowing champagne highlight */
-  --brass-subtle:    rgba(229, 192, 123, 0.08); /* Soft tinted background */
-  --brass-dim:       rgba(229, 192, 123, 0.14); /* Badge pill background */
-  --brass-border:    rgba(229, 192, 123, 0.32); /* Gold accent line */
-  --brass-glow:      rgba(229, 192, 123, 0.35); /* Shimmering gold shadow */
+  /* ── Brushed Champagne Accents (Restrained, Editorial) ── */
+  --brass:           #D4B26A;
+  --brass-dark:      #B59149;
+  --brass-light:     #EFE0BE;
+  --brass-subtle:    rgba(212, 178, 106, 0.07);
+  --brass-dim:       rgba(212, 178, 106, 0.12);
+  --brass-border:    rgba(212, 178, 106, 0.28);
+  --brass-glow:      rgba(212, 178, 106, 0.18);
 
   /* ── Signature Brand Accent Mappings (Champagne Gold Replaces Cold Blue) ── */
   --brand-blue:       #D4AF37;   /* Rich warm champagne gold */
@@ -69,29 +68,31 @@
   --whatsapp: #25D366;
 
   /* ── Typography Tokens ── */
-  --font-display: 'Outfit', -apple-system, sans-serif;
-  --font-body:    'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif:   'Instrument Serif', Georgia, serif;
+  --font-body:    'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
 
   /* ── Typography Scale ── */
   --text-xs:   0.75rem;
   --text-sm:   0.85rem;
-  --text-base: 0.98rem;
-  --text-lg:   1.1rem;
-  --text-xl:   1.28rem;
-  --text-2xl:  1.6rem;
-  --text-3xl:  clamp(1.9rem, 3.2vw, 2.6rem);
-  --text-4xl:  clamp(2.5rem, 4.5vw, 3.8rem);
-  --text-5xl:  clamp(3.2rem, 6vw, 5.2rem);
-  --text-hero: clamp(3.2rem, 6.5vw, 5.6rem);
+  --text-base: 0.97rem;
+  --text-lg:   1.08rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.55rem;
+  --text-3xl:  clamp(1.85rem, 3vw, 2.5rem);
+  --text-4xl:  clamp(2.3rem, 4.2vw, 3.45rem);
+  --text-5xl:  clamp(2.8rem, 5.2vw, 4.4rem);
+  --text-hero: clamp(2.65rem, 5vw, 4.25rem);
 
-  /* ── Radius ── */
+  /* ── Radius (Architectural Precision) ── */
   --r-xs:   6px;
-  --r-sm:   10px;
-  --r-md:   14px;
-  --r-lg:   20px;
-  --r-xl:   26px;
-  --r-2xl:  34px;
-  --r-3xl:  44px;
+  --r-sm:   8px;
+  --r-md:   12px;
+  --r-lg:   14px;
+  --r-xl:   18px;
+  --r-2xl:  22px;
+  --r-3xl:  26px;
   --r-pill: 100px;
 
   /* ── Deep Obsidian Multi-Layered Shadows ── */
@@ -123,12 +124,12 @@
   --dur-base: 220ms;
   --dur-slow: 320ms;
 
-  /* ── Layout (Ultra-Wide Fluid) ── */
-  --max-w:         1520px;
-  --max-w-text:    780px;
-  --px:            clamp(20px, 4.5vw, 72px);
-  --section-py:    clamp(80px, 9vw, 130px);
-  --header-h:      80px;
+  /* ── Layout (Disciplined Editorial Measure) ── */
+  --max-w:         1360px;
+  --max-w-text:    680px;
+  --px:            clamp(20px, 4vw, 56px);
+  --section-py:    clamp(72px, 7.5vw, 112px);
+  --header-h:      72px;
 
   /* ── Backward Compatibility Aliases ── */
   --red:          var(--brand-red);
@@ -254,38 +255,32 @@ p  { color: var(--charcoal-600); line-height: 1.75; }
   color: var(--charcoal-600);
 }
 
-/* ─── LUXURY EYEBROW BADGE ─── */
+/* ─── EDITORIAL EYEBROW LABEL ─── */
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--font-body);
-  font-size: var(--text-xs);
-  font-weight: 800;
-  letter-spacing: 0.16em;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--brass-dark);
-  background: var(--brass-dim);
-  border: 1px solid var(--brass-border);
-  padding: 6px 16px;
+  color: var(--brass);
+  background: rgba(212, 178, 106, 0.08);
+  border: 1px solid rgba(212, 178, 106, 0.24);
+  padding: 5px 14px;
   border-radius: var(--r-pill);
   margin-bottom: 16px;
 }
 
-.eyebrow::before,
-.eyebrow::after {
-  content: '◆';
-  font-size: 0.5rem;
-  color: var(--brass);
-}
-
-/* ─── BRUSHED BRASS DIVIDER ─── */
+/* ─── HAIRLINE DIVIDER ─── */
 .divider {
-  width: 52px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--brass), var(--brand-red));
-  border-radius: 99px;
-  margin: 18px auto 0;
+  width: 44px;
+  height: 1.5px;
+  background: var(--brass);
+  opacity: 0.75;
+  border-radius: 2px;
+  margin: 16px auto 0;
 }
 
 .divider--left {
@@ -293,12 +288,11 @@ p  { color: var(--charcoal-600); line-height: 1.75; }
 }
 
 .divider--gold {
-  width: 64px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--brass-light), var(--brass), var(--brass-dark));
-  border-radius: 99px;
-  margin: 18px auto 0;
-  box-shadow: 0 0 12px rgba(184, 142, 62, 0.5);
+  width: 52px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--brass), var(--brass-light));
+  border-radius: 2px;
+  margin: 16px auto 0;
 }
 
 /* ─── HIGH-END TACTILE BUTTONS (EMIL KOWALSKI DESIGN ENGINEERING) ─── */
@@ -332,21 +326,21 @@ p  { color: var(--charcoal-600); line-height: 1.75; }
   transition: transform var(--dur-micro) var(--ease-out-quad);
 }
 
-/* ── Primary Luxury Button: Burnished Liquid Gold ── */
+/* ── Primary Luxury Button: Brushed Champagne Solid ── */
 .btn--primary {
-  background: linear-gradient(135deg, #F3D292 0%, #D4AF37 55%, #B88E3E 100%);
-  color: #07090E !important;
-  border-color: rgba(243, 210, 146, 0.6);
-  box-shadow: 0 4px 16px -2px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  background: #DFBE76;
+  color: #090B0E !important;
+  border-color: rgba(239, 224, 190, 0.45);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 .btn--primary:hover {
-  transform: translateY(-1.5px);
-  background: linear-gradient(135deg, #FFFFFF 0%, #F3D292 40%, #D4AF37 100%);
-  box-shadow: 0 8px 24px -4px rgba(212, 175, 55, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transform: translateY(-1px);
+  background: #EBD091;
+  box-shadow: 0 6px 20px rgba(212, 178, 106, 0.25);
 }
 .btn--primary:active {
   transform: scale(0.972);
-  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.25);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
 .btn--brass {

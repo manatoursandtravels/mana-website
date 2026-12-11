@@ -1,47 +1,20 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import BookingForm from '@/components/BookingForm';
 import FareCalculator from '@/components/FareCalculator';
-import Link from 'next/link';
-import BookingCTA from '@/components/BookingCTA';
+import SelfDriveFleetShowcase from '@/components/SelfDriveFleetShowcase';
 import ReviewsMarquee from '@/components/ReviewsMarquee';
 import YouTubeChannel from '@/components/YouTubeChannel';
-import SelfDriveFleetShowcase from '@/components/SelfDriveFleetShowcase';
-import { BUSINESS, SERVICES } from '@/lib/constants';
-import {
-  LocalCabIllustration,
-  OutstationIllustration,
-  AirportIllustration,
-  PilgrimageIllustration,
-  TourPackageIllustration,
-  CorporateIllustration,
-  SightseeingIllustration,
-  WeddingIllustration,
-  SelfDriveIllustration,
-  SafetyInfographic,
-  OnTimeInfographic,
-  PricingInfographic,
-  OwnerInfographic,
-  LocalExpertiseInfographic,
-  WhatsAppInfographic,
-  HeroAmbientWaves,
-} from '@/components/Illustrations';
-import {
-  HolographicGoldStar,
-  SweepingClockHand,
-  ShimmeringRupeeCascade,
-  AnimatedLuxuryFleet,
-} from '@/components/StatAnimations';
+import { BUSINESS } from '@/lib/constants';
 import styles from './page.module.css';
 
 export const metadata = {
-  title: {
-    absolute: 'MANA Tours & Travels Kadapa — #1 Self-Drive Car Rentals, SUVs & Outstation Cabs',
-  },
+  title: 'MANA Tours & Travels Kadapa | #1 Self-Drive SUVs & Executive Cabs',
   description:
-    'Kadapa\'s #1 Self-Drive Car Rental Agency. Rent the brand-new Stealth Black Mahindra XUV 3XO Turbo SUV with Panoramic Sunroof from ₹1,499/day. 100% customer-managed fuel, 2-minute paperless KYC, and free doorstep delivery across Kadapa. Also offering Tirupati Balaji pilgrimage packages & outstation cabs. Call +91 99083 00718.',
+    'Book Kadapa’s #1 rated cab service & self-drive cars. Rent the Stealth Black Mahindra XUV 3XO SUV, Ertiga VXi & Sedans from ₹1,499/day with 0% fuel markup, or book Tirupati, Bangalore & Hyderabad airport taxis. Call +91 99083 00718.',
   keywords: [
     'self drive cars in kadapa',
     'car rental kadapa',
@@ -59,7 +32,8 @@ export const metadata = {
   },
   openGraph: {
     title: 'MANA Tours & Travels Kadapa — Every Journey, A New Experience',
-    description: 'Premier cab, self-drive rentals and holiday tour packages from Kadapa, Andhra Pradesh. 5.0★ Google Rated. Call +91 99083 00718.',
+    description:
+      'Premier cab, self-drive rentals and holiday tour packages from Kadapa, Andhra Pradesh. 5.0★ Google Rated. Call +91 99083 00718.',
     url: 'https://www.manatoursandtravels.com',
     siteName: 'MANA Tours & Travels Kadapa',
     locale: 'en_IN',
@@ -81,307 +55,186 @@ export const metadata = {
   },
 };
 
-const stats = [
-  { num: '₹1,499', label: 'Self-Drive from / Day', sub: 'Lowest Rates in Kadapa', Component: ShimmeringRupeeCascade },
-  { num: '2 Mins', label: 'Paperless Digital KYC', sub: 'DL + Aadhaar Instant Check', Component: SweepingClockHand },
-  { num: '0%', label: 'Fuel Surcharge Markup', sub: '100% Customer-Managed', Component: HolographicGoldStar },
-  { num: '24/7', label: 'Doorstep Car Delivery', sub: 'Free Handover in Kadapa City', Component: AnimatedLuxuryFleet },
+const heroMetrics = [
+  { num: '₹1,499', label: 'Self-Drive / Day', sub: 'Sedans · XUV 3XO · Ertiga' },
+  { num: '2 Min', label: 'Digital KYC', sub: 'Paperless DL & Aadhaar' },
+  { num: '0%', label: 'Fuel Markup', sub: '100% Customer-Managed' },
+  { num: '24/7', label: 'Kadapa Dispatch', sub: 'Doorstep Key Handover' },
 ];
 
 const tourPackages = [
   {
     id: 'tirupati-darshan',
-    name: 'Tirupati Balaji VIP Darshan Tour',
+    name: 'Tirupati Balaji VIP Darshan',
     sub: 'Sri Venkateswara Swamy Temple · Same-Day Return',
-    tag: '👑 Most Popular',
-    duration: 'Same-Day Return (12-14 hrs)',
+    tag: 'PILGRIMAGE',
+    duration: '12–14 Hours',
     km: '~250 km',
     img: '/images/tirupati.jpg',
     price: 'From ₹2,099',
-    priceSub: 'All-inclusive AC vehicle & chauffeur',
-    inclusions: ['Dedicated AC Sedan / Innova', 'Alipiri & Tirumala Ghat Route', 'Doorstep Pickup in Kadapa', 'Zero Hidden Surcharges'],
+    priceSub: 'AC Sedan / Innova · Ghat-experienced driver',
+    inclusions: ['Alipiri & Tirumala Ghat Route', 'Doorstep Pickup in Kadapa', 'Zero Hidden Surcharges'],
     href: '/routes/kadapa-tirupati-cab',
     waText: 'Hi Pavan, I want to book the Tirupati Balaji Temple Tour Package from Kadapa.',
   },
   {
     id: 'gandikota-canyon',
-    name: 'Gandikota Canyon & Belum Caves Expedition',
-    sub: 'Grand Canyon of India & Historic Underground Caves',
-    tag: '🏜️ Must-Visit Adventure',
-    duration: '1 Day Full-Day Tour',
+    name: 'Gandikota Canyon & Fort',
+    sub: 'Grand Canyon of India · Penna Gorge Sunset',
+    tag: 'DAY EXPEDITION',
+    duration: 'Full Day',
     km: '~120 km',
     img: '/images/gandikota.jpg',
-    price: 'Best Price Guaranteed',
-    priceSub: 'Full day sightseeing & flexible stops',
-    inclusions: ['Gandikota Fort & Gorge Viewpoint', 'Belum Caves Exploration', 'Scenic Rayalaseema Route', 'Doorstep Pickup & Return'],
+    price: 'Best Day Rate',
+    priceSub: 'Private AC vehicle with flexible stops',
+    inclusions: ['Gandikota Gorge & Fort', 'Penna Sunset Viewpoint', 'Doorstep Pickup & Return'],
     href: '/routes/kadapa-gandikota-tour',
-    waText: 'Hi Pavan, I want to enquire about the Gandikota & Belum Caves Day Tour Package.',
+    waText: 'Hi Pavan, I want to enquire about the Gandikota Day Tour Package.',
+  },
+  {
+    id: 'belum-caves',
+    name: 'Belum Caves Heritage Trail',
+    sub: 'India’s Second-Largest Limestone Cave System',
+    tag: 'HERITAGE',
+    duration: '1 Day',
+    km: '~110 km',
+    img: '/images/belum-caves.jpg',
+    price: 'Custom Day Rate',
+    priceSub: 'Ideal combo with Gandikota Fort',
+    inclusions: ['Gandikota + Belum Combo Ready', 'Sanitized AC Cabin', 'Local Chauffeur Guide'],
+    href: '/routes/kadapa-belum-caves',
+    waText: 'Hi Pavan, I want to enquire about the Belum Caves & Gandikota Tour Package.',
   },
   {
     id: 'srisailam-yatra',
-    name: 'Srisailam Mallikarjuna Jyotirlinga Yatra',
-    sub: 'Sacred 12-Jyotirlinga & Shakti Peeth Pilgrimage',
-    tag: '🔱 Sacred Yatra',
-    duration: '2 Days / 1 Night',
-    km: '~240 km',
-    img: '/images/tirupati.jpg',
-    price: 'Call for Custom Tour',
-    priceSub: 'AC Vehicle + Overnight Driver Allowance',
-    inclusions: ['Mallikarjuna Swamy Temple Darshan', 'Nallamala Forest Scenic Ghat Drive', 'Patalaganga & Dam Viewpoint', 'Dedicated Chauffeur Stay'],
-    href: '/routes/kadapa-srisailam-cab',
-    waText: 'Hi Pavan, I want to book the 2-Day Srisailam Jyotirlinga Yatra package from Kadapa.',
-  },
-  {
-    id: 'ahobilam-safari',
-    name: 'Ahobilam Nava Narasimha Temple Safari',
-    sub: '9 Narasimha Shrines in Majestic Eastern Ghats',
-    tag: '🛕 Sacred Heritage Trek',
-    duration: '1 Day / Extended Day',
+    name: 'Horsley Hills & Ahobilam Ghat',
+    sub: 'Cool Andhra Hill Retreat & Nava Narasimha Shrines',
+    tag: 'HILL & TEMPLE',
+    duration: '1–2 Days',
     km: '~185 km',
-    img: '/images/gandikota.jpg',
-    price: 'Call for Best Rate',
-    priceSub: 'Rough ghat experienced chauffeur',
-    inclusions: ['Lower & Upper Ahobilam Temples', 'Experienced Ghat Route Driver', 'Clean Sanitized AC Fleet', 'Flexible Darshan Timings'],
+    img: '/images/horsley-hills.jpg',
+    price: 'Call for Best Fare',
+    priceSub: 'Ghat-seasoned chauffeur & AC fleet',
+    inclusions: ['Upper & Lower Temple / Hills', 'Flexible Darshan Timings', 'Clean Sanitized Fleet'],
     href: '/services/pilgrimage-tours',
-    waText: 'Hi Pavan, I want to book the Ahobilam Nava Narasimha Temple Pilgrimage cab.',
+    waText: 'Hi Pavan, I want to book a cab for Horsley Hills / Ahobilam from Kadapa.',
   },
   {
     id: 'ooty-nilgiris',
-    name: 'Ooty & Nilgiri Hills Scenic Escape',
-    sub: 'Queen of Hill Stations · Tea Gardens & Lakes',
-    tag: '🌲 Hill Vacation',
+    name: 'Ooty & Nilgiri Hills Escape',
+    sub: 'Queen of Hill Stations · Tea Estates & Coonoor',
+    tag: 'HILL HOLIDAY',
     duration: '3 Days / 2 Nights',
     km: '~560 km',
     img: '/images/ooty.jpg',
-    price: 'Custom Holiday Package',
-    priceSub: 'AC Sedan / Innova Crysta for Hills',
-    inclusions: ['Botanical Gardens & Doddabetta', 'Tea Plantations & Pykara Lake', 'Coonoor Scenic Ghat Cruise', 'Complete Inter-State Permits'],
+    price: 'Custom Package',
+    priceSub: 'Executive Sedan / Innova Crysta',
+    inclusions: ['Botanical Gardens & Doddabetta', 'Coonoor Scenic Ghat Drive', 'Inter-State Permits Included'],
     href: '/routes/kadapa-ooty-tour',
-    waText: 'Hi Pavan, I want to plan the 3D/2N Ooty Nilgiris Holiday Tour Package from Kadapa.',
+    waText: 'Hi Pavan, I want to plan the 3D/2N Ooty Nilgiris Holiday Package from Kadapa.',
   },
   {
     id: 'goa-coastal',
-    name: 'Goa Coastal Beach & Heritage Holiday',
-    sub: 'Sun, Sand, Historic Forts & Portuguese Churches',
-    tag: '🌊 Beach Holiday',
+    name: 'Goa Coastal Heritage Tour',
+    sub: 'North & South Beaches, Forts & Old Goa',
+    tag: 'COASTAL',
     duration: '4 Days / 3 Nights',
     km: '~620 km',
     img: '/images/goa.jpg',
-    price: 'Custom Holiday Package',
-    priceSub: 'Long-distance highway luxury fleet',
-    inclusions: ['North & South Goa Sightseeing', 'Old Goa Heritage Cathedrals', 'Beachfront Cruise & Leisure', 'Spacious Innova Crysta / Ertiga'],
+    price: 'Custom Package',
+    priceSub: 'Highway luxury MPV & sedan fleet',
+    inclusions: ['North & South Goa Sightseeing', 'Spacious Luggage Capacity', 'Complete Highway Permits'],
     href: '/routes/kadapa-goa-tour',
     waText: 'Hi Pavan, I want to plan the 4D/3N Goa Holiday Package from Kadapa.',
   },
 ];
 
-const fleetHighlights = [
-  {
-    id: 'xuv3xo',
-    name: 'Mahindra XUV 3XO (Black Edition)',
-    subtitle: 'Turbocharged Compact SUV with Skyroof & Level 2 ADAS',
-    category: '🔥 New Arrival SUV',
-    img: '/images/fleet-xuv-3xo.png',
-    rating: '5.0 ★ (Brand New Fleet)',
-    specs: ['5 Passengers', 'Turbo Engine', 'Skyroof & ADAS', 'Dual AC'],
-    selfDriveRate: '₹1,999 / day',
-    outstationNote: 'Self-Drive or Outstation Chauffeur',
-    bestFor: 'Youth road trips, couples & Gandikota canyon drives with sporty SUV punch.',
-    href: '/services/self-drive',
-    waText: 'Hi Pavan, I want to book the New Black Mahindra XUV 3XO SUV.',
-  },
-  {
-    id: 'innova',
-    name: 'Toyota Innova Crysta',
-    subtitle: 'Luxury Executive MPV · King of Indian Highways',
-    category: '👑 Luxury Executive MPV',
-    img: '/images/fleet-innova-crysta.jpg',
-    rating: '5.0 ★ (95+ Trips)',
-    specs: ['7 Captain Seats', 'Heavy Luggage', 'High-Torque Diesel', 'Auto Climate'],
-    selfDriveRate: '₹2,999 / day',
-    outstationNote: 'Most popular for Tirupati & Srisailam',
-    bestFor: 'VIP family pilgrimages, temple yatras, and interstate luxury travel.',
-    href: '/services/outstation-cabs',
-    waText: 'Hi Pavan, I want to book the Toyota Innova Crysta for our trip.',
-  },
-  {
-    id: 'ertiga',
-    name: 'Maruti Suzuki Ertiga VXi',
-    subtitle: 'Smart Hybrid 7-Seater Family MPV',
-    category: '👨‍👩‍👧‍👦 Family Favorite',
-    img: '/images/fleet-ertiga-mpv.jpg',
-    rating: '4.9 ★ (85+ Trips)',
-    specs: ['7 Passengers', 'Roof AC Vents', 'Foldable 3rd Row', 'Smooth Mileage'],
-    selfDriveRate: '₹2,500 / day',
-    outstationNote: 'Budget-friendly 7-seater outstation',
-    bestFor: 'Joint family temple visits, group vacations, and airport transfers.',
-    href: '/services/outstation-cabs',
-    waText: 'Hi Pavan, I want to book the Maruti Ertiga 7-Seater MPV.',
-  },
-  {
-    id: 'etios',
-    name: 'Toyota Etios / Swift Dzire',
-    subtitle: 'Executive Economy AC Sedan',
-    category: '⚡ Best Value Sedan',
-    img: '/images/fleet-etios-sedan.jpg',
-    rating: '5.0 ★ (120+ Trips)',
-    specs: ['5 Passengers', '592L Boot Space', 'Chilled AC', 'High Mileage'],
-    selfDriveRate: '₹1,499 / day',
-    outstationNote: 'Daily local & one-way drops',
-    bestFor: 'Quick city commutes, airport taxi drops, and economical road trips.',
-    href: '/services/local-cabs',
-    waText: 'Hi Pavan, I want to book the Toyota Etios / Swift Dzire sedan.',
-  },
+const serviceDirectory = [
+  { num: '01', id: 'self-drive', label: 'Self Drive Cars', tag: 'From ₹1,499/d', href: '/services/self-drive', desc: 'Stealth Black XUV 3XO, Ertiga VXi (₹2,500/d) & sedans with 2-min KYC and doorstep handover.' },
+  { num: '02', id: 'outstation-cabs', label: 'Outstation Cabs', tag: 'Intercity', href: '/services/outstation-cabs', desc: 'One-way and round-trip highway travel across AP, Telangana, Karnataka & Tamil Nadu.' },
+  { num: '03', id: 'airport-transfers', label: 'Airport Transfers', tag: 'BLR · HYD · TIR', href: '/services/airport-transfers', desc: 'Fixed-fare 24/7 pickups and drops with flight buffer to Bangalore, Hyderabad & Tirupati.' },
+  { num: '04', id: 'pilgrimage-tours', label: 'Pilgrimage Tours', tag: 'Darshan Ready', href: '/services/pilgrimage-tours', desc: 'Tirupati Balaji, Srisailam, Ahobilam & Mahanandi circuits with experienced ghat drivers.' },
+  { num: '05', id: 'local-cabs', label: 'Local City Cabs', tag: '4hr / 8hr Slabs', href: '/services/local-cabs', desc: 'Hourly Kadapa city packages with chilled AC, fuel, and courteous chauffeur included.' },
+  { num: '06', id: 'tour-packages', label: 'Holiday Packages', tag: 'Curated', href: '/services/tour-packages', desc: 'Gandikota Canyon, Belum Caves, Horsley Hills, Ooty & Goa family itineraries.' },
+  { num: '07', id: 'corporate-travel', label: 'Corporate Travel', tag: 'GST Invoices', href: '/services/corporate-travel', desc: 'Executive Innova Crystas, monthly corporate retainers, and A4 GST-ready billing.' },
+  { num: '08', id: 'local-sightseeing', label: 'Kadapa Heritage', tag: 'City Tours', href: '/services/local-sightseeing', desc: 'Ameen Peer Dargah, Pushpagiri, Devuni Kadapa & regional cultural tours.' },
+  { num: '09', id: 'wedding-travel', label: 'Wedding & Events', tag: 'VIP Fleet', href: '/services/wedding-travel', desc: 'Decorated luxury sedans, Innova Crystas & guest shuttles for weddings in Kadapa.' },
 ];
 
-const whyUsInfographics = [
-  {
-    Illustration: SafetyInfographic,
-    title: 'Safety First',
-    desc: 'Verified vehicles, comprehensive commercial insurance, and background-checked drivers on every single trip.',
-  },
-  {
-    Illustration: OnTimeInfographic,
-    title: 'On-Time Guarantee',
-    desc: 'Your driver arrives before the scheduled pickup time. We proactively share live status — zero last-minute anxiety.',
-  },
-  {
-    Illustration: PricingInfographic,
-    title: 'Transparent Pricing',
-    desc: 'Complete fare breakdown upfront before booking confirmation. What we quote is strictly what you pay.',
-  },
-  {
-    Illustration: OwnerInfographic,
-    title: 'Owner-Operated',
-    desc: 'Pavan personally operates many premium trips. Direct owner commitment and hospitality — not an impersonal call center.',
-  },
-  {
-    Illustration: LocalExpertiseInfographic,
-    title: 'Local Rayalaseema Roots',
-    desc: 'Born and based in Kadapa. Unrivaled knowledge of every state highway, scenic route, and hidden gem.',
-  },
-  {
-    Illustration: WhatsAppInfographic,
-    title: 'WhatsApp Instant Booking',
-    desc: 'Book, customize, and receive driver details directly on WhatsApp in under 60 seconds with zero app downloads.',
-  },
+const pillars = [
+  { num: '01', title: 'Verified & Insured Fleet', desc: 'Every vehicle holds valid commercial insurance, active FASTag, and passes pre-trip safety inspection.' },
+  { num: '02', title: 'Punctual Chauffeur Dispatch', desc: 'Drivers arrive ahead of pickup schedule with live status coordination — ideal for early flights.' },
+  { num: '03', title: 'Zero Hidden Surcharges', desc: 'Upfront written quotes, transparent ₹15,000 or 2-wheeler deposit rules, and 0% fuel markup.' },
+  { num: '04', title: 'Owner-Led Accountability', desc: 'Managed directly by Pavan & Helpdesk in Kadapa — real human responsibility, never an automated queue.' },
+  { num: '05', title: 'Rayalaseema Route Mastery', desc: 'Deep familiarity with Tirumala ghats, Gandikota trails, and BLR/HYD express corridors.' },
+  { num: '06', title: '60-Second Paperless Desk', desc: '2-minute digital KYC pass, instant A4 printable agreements, and direct WhatsApp confirmation.' },
 ];
-
-// Service ID to Vector Illustration map
-const serviceIllustrations = {
-  'local-cabs': LocalCabIllustration,
-  'outstation-cabs': OutstationIllustration,
-  'airport-transfers': AirportIllustration,
-  'pilgrimage-tours': PilgrimageIllustration,
-  'tour-packages': TourPackageIllustration,
-  'corporate-travel': CorporateIllustration,
-  'local-sightseeing': SightseeingIllustration,
-  'wedding-travel': WeddingIllustration,
-  'self-drive': SelfDriveIllustration,
-};
 
 export default function HomePage() {
   return (
     <>
       <Header />
 
-      {/* ══ 1. HERO SECTION ══ */}
+      {/* ══ 1. EDITORIAL HERO ══ */}
       <section className={styles.hero}>
         <div className={styles.heroBg}>
           <Image
             src="/images/hero-car.jpg"
-            alt="MANA Tours and Travels Kadapa premium fleet - Brand new Metallic Black Mahindra XUV 3XO SUV and Toyota Innova Crysta parked on scenic highway"
+            alt="MANA Tours and Travels Kadapa luxury fleet — Stealth Black Mahindra XUV 3XO SUV and Toyota Innova Crysta"
             fill
             priority
             quality={95}
             style={{ objectFit: 'cover', objectPosition: 'center 45%' }}
           />
           <div className={styles.heroBgOverlay} />
-          <div className={styles.heroBgNoise} />
-          <HeroAmbientWaves />
         </div>
 
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroContent}>
-            <a href="#self-drive-fleet" className={styles.heroPill} title="Explore Self-Drive Fleet & Rates">
-              <span className={styles.heroPillDot} />
-              <span className={styles.pillHighlight}>⭐ 5.0 Google Rated</span>
-              <span className={styles.pillDivider}>·</span>
-              <span className={styles.pillSub}>Kadapa&apos;s #1 Luxury Mobility &amp; Self-Drive Fleet</span>
+            <a href="#self-drive-fleet" className={styles.heroPill}>
+              <span className={styles.pillHighlight}>5.0 ★ Google Rated</span>
+              <span className={styles.pillDivider}>/</span>
+              <span className={styles.pillSub}>Kadapa, Andhra Pradesh</span>
             </a>
 
             <h1 className={styles.heroH1}>
-              <span className={styles.heroH1Line1}>THE ROAD IS YOURS.</span><br />
-              <span className={styles.heroH1Line2}>Kadapa&apos;s Premier Self-Drive &amp; Luxury Travel Fleet.</span>
+              <span className={styles.heroH1Line1}>Drive Kadapa.</span>
+              <br />
+              <span className={styles.heroH1Serif}>On Your Own Terms.</span>
             </h1>
 
             <p className={styles.heroP}>
-              Experience the open road with complete freedom. Featuring the brand-new <strong>Stealth Black Mahindra XUV 3XO Turbo SUV with Panoramic Sunroof &amp; ADAS</strong>, executive Toyota Innova Crystas, and Ertiga 7-seaters. <strong>100% customer-managed fuel (zero fuel markup)</strong>, instant 2-minute digital KYC, and free doorstep handover across Kadapa.
+              Self-drive SUVs, 7-seater Ertigas, and executive chauffeur cabs built around transparent pricing. Zero fuel markup, 2-minute digital KYC, and doorstep delivery across Kadapa.
             </p>
 
-            {/* Mobile-Friendly Quick Service Shortcuts */}
-            <div className={styles.heroQuickChips} aria-label="Popular travel shortcuts">
-              <Link href="#self-drive-fleet" className={`${styles.heroQuickChip} ${styles.heroQuickChipActive}`}>
-                <span className={styles.hqcIcon}>🔑</span>
-                <span className={styles.hqcLabel}>Self-Drive (Black XUV 3XO)</span>
-                <span className={styles.hqcPrice}>from ₹1,499/d</span>
-              </Link>
-              <Link href="#self-drive-fleet" className={styles.heroQuickChip}>
-                <span className={styles.hqcIcon}>👨‍👩‍👧‍👦</span>
-                <span className={styles.hqcLabel}>7-Seater Ertiga / Innova</span>
-                <span className={styles.hqcPrice}>Family Fleet</span>
-              </Link>
-              <Link href="#tour-packages" className={styles.heroQuickChip}>
-                <span className={styles.hqcIcon}>🏜️</span>
-                <span className={styles.hqcLabel}>Gandikota Canyon</span>
-                <span className={styles.hqcPrice}>Day Tour</span>
-              </Link>
-              <Link href="#tour-packages" className={styles.heroQuickChip}>
-                <span className={styles.hqcIcon}>🛕</span>
-                <span className={styles.hqcLabel}>Tirupati Balaji</span>
-                <span className={styles.hqcPrice}>Best Fare</span>
-              </Link>
-              <Link href="/services/airport-transfers" className={styles.heroQuickChip}>
-                <span className={styles.hqcIcon}>✈️</span>
-                <span className={styles.hqcLabel}>Airport Drops</span>
-                <span className={styles.hqcPrice}>24/7 Desk</span>
-              </Link>
-            </div>
-
-            <div className={styles.heroContacts}>
-              <a href={`tel:${BUSINESS.phone.pavan}`} className={styles.heroContact} id="hero-pavan">
-                <div className={styles.heroContactIcon}>📞</div>
-                <div className={styles.heroContactInfo}>
-                  <div className={styles.heroContactName}>Call Pavan (Self-Drive Fleet)</div>
-                  <div className={styles.heroContactNum}>{BUSINESS.phone.pavanDisplay}</div>
-                </div>
-              </a>
-              <div className={styles.heroContactDivider} />
-              <a href={`tel:${BUSINESS.phone.jyothi}`} className={styles.heroContact} id="hero-jyothi">
-                <div className={styles.heroContactIcon}>📞</div>
-                <div className={styles.heroContactInfo}>
-                  <div className={styles.heroContactName}>Helpdesk (Booking Desk)</div>
-                  <div className={styles.heroContactNum}>{BUSINESS.phone.jyothiDisplay}</div>
-                </div>
-              </a>
-            </div>
-
             <div className={styles.heroCtas}>
-              <a href="#self-drive-fleet" className="btn btn--primary btn--xl" id="hero-book">
-                🔑 Reserve Self-Drive Car
+              <a href="#self-drive-fleet" className="btn btn--primary btn--lg" id="hero-book">
+                Explore Self-Drive Fleet
               </a>
               <a
-                href={`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hi Pavan, I want to rent a self-drive car in Kadapa.')}`}
+                href={`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hi Pavan, I want to rent a self-drive car or book a cab in Kadapa.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.heroWaBtn}
                 id="hero-wa"
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-                  <path d="M12 0C5.373 0 0 5.373 0 12c0 2.116.553 4.103 1.522 5.831L.057 23.428l5.763-1.51A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.922 0-3.71-.522-5.241-1.428l-.376-.223-3.892 1.02 1.038-3.79-.246-.39A9.818 9.818 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z" />
-                </svg>
-                WhatsApp Us
+                WhatsApp Concierge
+              </a>
+            </div>
+
+            <div className={styles.heroContacts}>
+              <a href={`tel:${BUSINESS.phone.pavan}`} className={styles.heroContact} id="hero-pavan">
+                <div className={styles.heroContactInfo}>
+                  <div className={styles.heroContactName}>Pavan · Fleet &amp; Self-Drive</div>
+                  <div className={styles.heroContactNum}>{BUSINESS.phone.pavanDisplay}</div>
+                </div>
+              </a>
+              <div className={styles.heroContactDivider} />
+              <a href={`tel:${BUSINESS.phone.jyothi}`} className={styles.heroContact} id="hero-helpdesk">
+                <div className={styles.heroContactInfo}>
+                  <div className={styles.heroContactName}>Helpdesk · 24/7 Outstation</div>
+                  <div className={styles.heroContactNum}>{BUSINESS.phone.jyothiDisplay}</div>
+                </div>
               </a>
             </div>
           </div>
@@ -391,72 +244,65 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* ══ STATS GRID ══ */}
+        {/* Clean Architectural Telemetry Bar */}
         <div className={styles.statsBar}>
           <div className="container">
             <div className={styles.statsGrid}>
-              {stats.map((s, i) => {
-                const AnimComponent = s.Component;
-                return (
-                  <div key={i} className={styles.statItem}>
-                    <div className={styles.statIconWrap}>
-                      <AnimComponent />
-                    </div>
-                    <div className={styles.statNum}>{s.num}</div>
-                    <div className={styles.statLabel}>{s.label}</div>
-                    <div className={styles.statSub}>{s.sub}</div>
-                  </div>
-                );
-              })}
+              {heroMetrics.map((m, i) => (
+                <div key={i} className={styles.statItem}>
+                  <div className={styles.statNum}>{m.num}</div>
+                  <div className={styles.statLabel}>{m.label}</div>
+                  <div className={styles.statSub}>{m.sub}</div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* ══ 2. CORE FLAGSHIP SERVICE: SELF-DRIVE CAR RENTALS ══ */}
+      {/* ══ 2. FLAGSHIP SELF-DRIVE SHOWROOM ══ */}
       <section className={`section ${styles.selfDriveCoreSection}`} id="self-drive-fleet">
         <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">✦ Core Flagship Service · 100% Customer-Managed Fuel ✦</span>
-            <h2>Drive What You Love — Premium Self-Drive Cars in Kadapa</h2>
-            <div className="divider" />
-            <p>
-              Experience complete driving freedom with our spotless, commercially insured fleet. From the turbocharged <strong>Stealth Black Mahindra XUV 3XO SUV with Panoramic Sunroof</strong> to executive 7-seater Innova Crystas and budget sedans. <strong>Zero hidden charges, 100% customer-managed fuel, 2-minute paperless KYC</strong>, and free doorstep handover anywhere in Kadapa city.
+          <div className={styles.editorialHeader}>
+            <div>
+              <span className="eyebrow">01 · Self-Drive Showroom</span>
+              <h2>Drive What You Love in Kadapa</h2>
+            </div>
+            <p className={styles.editorialLead}>
+              Sanitized, commercially insured vehicles ready for doorstep handover. ₹15,000 refundable deposit or two-wheeler collateral, customer-managed fuel with zero markup.
             </p>
           </div>
 
           <SelfDriveFleetShowcase />
 
-          {/* Self-Drive 4-Pillar Transparency Grid */}
           <div className={styles.selfDriveTrustGrid}>
             <div className={styles.sdtCard}>
-              <div className={styles.sdtIcon}>⛽</div>
-              <h3 className={styles.sdtTitle}>100% Customer-Managed Fuel</h3>
-              <p className={styles.sdtDesc}>Zero inflated fuel surcharges. Receive your car with fuel and return it at the same level. Complete transparency.</p>
+              <span className={styles.sdtCode}>01 / FUEL</span>
+              <h3 className={styles.sdtTitle}>0% Fuel Markup</h3>
+              <p className={styles.sdtDesc}>Receive the car at recorded fuel level and return at the same bar — zero inflated fuel charges.</p>
             </div>
             <div className={styles.sdtCard}>
-              <div className={styles.sdtIcon}>⚡</div>
-              <h3 className={styles.sdtTitle}>2-Minute Digital KYC</h3>
-              <p className={styles.sdtDesc}>Instant paperless approval with original Driving License &amp; Aadhaar Card. Zero security delays.</p>
+              <span className={styles.sdtCode}>02 / KYC</span>
+              <h3 className={styles.sdtTitle}>2-Min Digital Approval</h3>
+              <p className={styles.sdtDesc}>Upload original Driving Licence &amp; Aadhaar online for instant verified handover.</p>
             </div>
             <div className={styles.sdtCard}>
-              <div className={styles.sdtIcon}>🛡️</div>
-              <h3 className={styles.sdtTitle}>Commercial Insurance &amp; 24/7 RSA</h3>
-              <p className={styles.sdtDesc}>All vehicles carry full commercial insurance with 24/7 roadside assistance across AP, Telangana &amp; Karnataka.</p>
+              <span className={styles.sdtCode}>03 / COVER</span>
+              <h3 className={styles.sdtTitle}>Commercial Permits &amp; RSA</h3>
+              <p className={styles.sdtDesc}>Active FASTag, valid insurance, and 24/7 roadside support across AP, TS, KA &amp; TN.</p>
             </div>
             <div className={styles.sdtCard}>
-              <div className={styles.sdtIcon}>🏡</div>
-              <h3 className={styles.sdtTitle}>Free Doorstep Handover</h3>
-              <p className={styles.sdtDesc}>Pavan personally delivers the sanitized vehicle to your home, railway station, bus stand, or hotel in Kadapa.</p>
+              <span className={styles.sdtCode}>04 / HANDOVER</span>
+              <h3 className={styles.sdtTitle}>Doorstep Key Delivery</h3>
+              <p className={styles.sdtDesc}>Clean vehicle delivered directly to your home, railway station, or hotel in Kadapa.</p>
             </div>
           </div>
 
-          {/* Multi-Day Rental Savings Banner */}
           <div className={styles.multiDayBanner}>
             <div className={styles.mdbLeft}>
-              <span className={styles.mdbBadge}>🎁 Extended Rental Savings</span>
-              <h3 className={styles.mdbTitle}>Planning a Long Road Trip or Monthly Subscription?</h3>
-              <p className={styles.mdbDesc}>Get special discounted packages on 3-day weekend getaways, 7-day weekly rentals, and monthly subscriptions in Kadapa.</p>
+              <span className={styles.mdbBadge}>Extended Savings</span>
+              <h3 className={styles.mdbTitle}>Multi-Day &amp; Monthly Self-Drive Plans</h3>
+              <p className={styles.mdbDesc}>Save flat ₹800 on 7-day bookings (includes a complimentary MANA polo) or lock monthly subscriptions from ₹24,999.</p>
             </div>
             <div className={styles.mdbRight}>
               <div className={styles.mdbPlans}>
@@ -465,7 +311,7 @@ export default function HomePage() {
                   <span className={styles.mdbPlanPrice}>from ₹4,199</span>
                 </div>
                 <div className={styles.mdbPlanItem}>
-                  <span className={styles.mdbPlanDuration}>7-Day Weekly + T-Shirt</span>
+                  <span className={styles.mdbPlanDuration}>7-Day Weekly</span>
                   <span className={styles.mdbPlanPrice}>from ₹9,693</span>
                 </div>
                 <div className={styles.mdbPlanItem}>
@@ -473,27 +319,25 @@ export default function HomePage() {
                   <span className={styles.mdbPlanPrice}>from ₹24,999</span>
                 </div>
               </div>
-              <a
-                href={`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hi Pavan, I want to inquire about multi-day / weekly self-drive rental discounts in Kadapa.')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn--primary"
-              >
-                💬 Claim Rental Discount
-              </a>
+              <Link href="/services/self-drive" className="btn btn--primary">
+                View Full Tariff Matrix
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ══ 3. TRENDING CHAUFFEUR & PILGRIMAGE PACKAGES (For Travelers Wanting a Driver) ══ */}
+      {/* ══ 3. CURATED TOUR PACKAGES (DISTINCT PHOTOGRAPHY) ══ */}
       <section className={`section ${styles.packagesSection}`} id="tour-packages">
         <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">✦ Curated South India Holidays &amp; Pilgrimages ✦</span>
-            <h2>Prefer a Chauffeur? Trending Tour Packages from Kadapa</h2>
-            <div className="divider" />
-            <p>South India&apos;s most revered sacred temple shrines, dramatic red gorges, and serene hill retreats — all hosted in private sanitized AC vehicles with professional chauffeurs if you prefer relaxing in the back seat.</p>
+          <div className={styles.editorialHeader}>
+            <div>
+              <span className="eyebrow">02 · Chauffeur Tours &amp; Pilgrimages</span>
+              <h2>Signature Routes from Kadapa</h2>
+            </div>
+            <p className={styles.editorialLead}>
+              Prefer to relax in the back seat? Explore sacred South India temples, dramatic canyons, and hill retreats with seasoned local chauffeurs.
+            </p>
           </div>
 
           <div className={styles.packagesGrid}>
@@ -511,9 +355,9 @@ export default function HomePage() {
                   <div className={styles.pkgImgOverlay} />
                   <div className={styles.pkgTopBadges}>
                     <span className={styles.pkgTagBadge}>{pkg.tag}</span>
-                    <span className={styles.pkgDurationBadge}>⏱️ {pkg.duration}</span>
+                    <span className={styles.pkgDurationBadge}>{pkg.duration}</span>
                   </div>
-                  <span className={styles.pkgBottomBadge}>📍 {pkg.km}</span>
+                  <span className={styles.pkgBottomBadge}>{pkg.km}</span>
                 </div>
 
                 <div className={styles.pkgBody}>
@@ -542,7 +386,7 @@ export default function HomePage() {
                       rel="noopener noreferrer"
                       className={styles.pkgWaBtn}
                     >
-                      <span>💬 WhatsApp</span>
+                      <span>WhatsApp</span>
                     </a>
                     <Link href={pkg.href} className={styles.pkgBookBtn}>
                       <span>View Route →</span>
@@ -555,242 +399,147 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ══ 3. OUR PREMIUM TRAVEL FLEET (Highlighting XUV 3XO SUV & Innova Crysta) ══ */}
-      <section className={`section ${styles.fleetSection}`} id="fleet">
+      {/* ══ 4. ARCHITECTURAL SERVICES DIRECTORY ══ */}
+      <section className={`section ${styles.servicesSection}`}>
         <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">✦ Executive Chauffeur &amp; Self-Drive Fleet ✦</span>
-            <h2>Travel in Uncompromised Comfort</h2>
-            <div className="divider" />
-            <p>From the brand new Stealth Black Mahindra XUV 3XO Turbo SUV with Skyroof to the executive Toyota Innova Crysta — fully sanitized, commercially insured, and inspected before every trip.</p>
+          <div className={styles.editorialHeader}>
+            <div>
+              <span className="eyebrow">03 · Mobility Directory</span>
+              <h2>Every Journey, Structured Around You</h2>
+            </div>
+            <p className={styles.editorialLead}>
+              Nine specialized travel verticals operating 24/7 out of Kadapa — from hourly city runs to GST-billed corporate retainers.
+            </p>
           </div>
 
-          <div className={styles.fleetGrid}>
-            {fleetHighlights.map((car) => (
-              <div key={car.id} className={styles.fleetCard}>
-                <div className={styles.fleetImgWrap}>
-                  <Image
-                    src={car.img}
-                    alt={car.name}
-                    fill
-                    quality={85}
-                    className={styles.fleetImg}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                  />
-                  <span className={styles.fleetBadge}>{car.category}</span>
-                  <span className={styles.fleetRatingBadge}>{car.rating}</span>
+          <div className={styles.servicesGrid}>
+            {serviceDirectory.map((s) => (
+              <Link key={s.id} href={s.href} className={styles.dirCard} id={`service-${s.id}`}>
+                <div className={styles.dirTop}>
+                  <span className={styles.dirNum}>{s.num}</span>
+                  <span className={styles.dirTag}>{s.tag}</span>
                 </div>
-
-                <div className={styles.fleetBody}>
-                  <div>
-                    <h3 className={styles.fleetName}>{car.name}</h3>
-                    <p className={styles.fleetSubtitle}>{car.subtitle}</p>
-                  </div>
-
-                  <div className={styles.fleetSpecsGrid}>
-                    {car.specs.map((spec, sidx) => (
-                      <span key={sidx} className={styles.fleetSpecItem}>
-                        • {spec}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className={styles.fleetRateBox}>
-                    <div>
-                      <div className={styles.fleetRateVal}>{car.selfDriveRate}</div>
-                      <div className={styles.fleetRateLabel}>{car.outstationNote}</div>
-                    </div>
-                  </div>
-
-                  <div className={styles.fleetCtaRow}>
-                    <a
-                      href={`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(car.waText)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.fleetWaBtn}
-                    >
-                      <span>💬 Reserve</span>
-                    </a>
-                    <Link href={car.href} className={styles.fleetDetailBtn}>
-                      <span>Details</span>
-                    </Link>
-                  </div>
+                <h3 className={styles.dirTitle}>{s.label}</h3>
+                <p className={styles.dirDesc}>{s.desc}</p>
+                <div className={styles.dirFoot}>
+                  <span>Explore Service</span>
+                  <span aria-hidden="true">→</span>
                 </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══ 5. INTERACTIVE ROUTE & FARE ESTIMATOR ══ */}
+      <section className={`section ${styles.ratesSection}`}>
+        <div className="container">
+          <div className={styles.editorialHeader}>
+            <div>
+              <span className="eyebrow">04 · Fare &amp; Route Planner</span>
+              <h2>Plan Your Trip in English or తెలుగు</h2>
+            </div>
+            <p className={styles.editorialLead}>
+              Select your destination, trip type, and seating capacity to send an instant quote request to our Kadapa dispatch desk.
+            </p>
+          </div>
+
+          <FareCalculator />
+        </div>
+      </section>
+
+      {/* ══ 6. VERIFIED GOOGLE REVIEWS ══ */}
+      <ReviewsMarquee />
+
+      {/* ══ 7. THE MANA STANDARD ══ */}
+      <section className={`section ${styles.whySection}`}>
+        <div className="container">
+          <div className={styles.editorialHeader}>
+            <div>
+              <span className="eyebrow">05 · Operating Standards</span>
+              <h2>Why Travellers Trust MANA</h2>
+            </div>
+            <p className={styles.editorialLead}>
+              Built in Kadapa on punctual arrivals, honest billing, and owner-level accountability.
+            </p>
+          </div>
+
+          <div className={styles.whyGrid}>
+            {pillars.map((item) => (
+              <div key={item.num} className={styles.whyCard}>
+                <span className={styles.whyNum}>{item.num}</span>
+                <h3 className={styles.whyTitle}>{item.title}</h3>
+                <p className={styles.whyDesc}>{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ══ 4. SPECIALIZED SERVICES GRID ══ */}
-      <section className={`section ${styles.servicesSection}`}>
-        <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">✦ Complete Travel Solutions ✦</span>
-            <h2>Every Travel Need, Crafted to Perfection</h2>
-            <div className="divider" />
-            <p>From local Kadapa city hourly packages to cross-state pilgrimage journeys — explore our specialized fleet services with transparent upfront pricing.</p>
-          </div>
-          <div className={styles.servicesGrid}>
-            {[
-              { id: 'self-drive',       label: 'Self Drive Cars',    icon: '🔑', tag: 'Core Service · XUV 3XO', from: 'from ₹1,499/d', action: 'Rent Self-Drive Car', theme: 'brass',  href: '/services/self-drive',         desc: 'Drive yourself in sanitized cars: New Black XUV 3XO SUV, Innova Crysta, Ertiga & Dzire. Free doorstep handover in Kadapa.' },
-              { id: 'local-cabs',       label: 'Local Cabs',         icon: '🚗', tag: 'City Rides',            from: 'Best Rate',      action: 'Book City Cab',        theme: 'blue',   href: '/services/local-cabs',         desc: '4hr/40km & 8hr/80km city packages. Chilled AC, sanitized vehicles & fuel included.' },
-              { id: 'outstation-cabs',  label: 'Outstation Cabs',    icon: '🛣️', tag: 'Intercity AP & South',  from: 'Call for Fare',  action: 'Book Outstation',      theme: 'red',    href: '/services/outstation-cabs',    desc: 'One-way & round-trip travel across AP & South India with seasoned highway chauffeurs.' },
-              { id: 'airport-transfers',label: 'Airport Transfers',  icon: '✈️', tag: '24/7 Guaranteed',       from: 'Instant Quote',  action: 'Book Airport Taxi',    theme: 'indigo', href: '/services/airport-transfers',  desc: 'Punctual pickup & drop to Tirupati (TIR), Hyderabad (HYD) & Bangalore (BLR) airports.' },
-              { id: 'pilgrimage-tours', label: 'Pilgrimage Tours',   icon: '🛕', tag: 'Sacred Yatras',         from: 'Call for Fare',  action: 'Plan Darshan Yatra',   theme: 'amber',  href: '/services/pilgrimage-tours',   desc: 'Tirupati Balaji, Srisailam, Ahobilam & more with peaceful darshan-timed departures.' },
-              { id: 'tour-packages',    label: 'Tour Packages',      icon: '🏔️', tag: 'Curated Holidays',      from: 'Best Package',   action: 'Explore Packages',     theme: 'teal',   href: '/services/tour-packages',      desc: 'Gandikota Grand Canyon, Belum Caves, Horsley Hills, Ooty & Goa holiday packages.' },
-              { id: 'corporate-travel', label: 'Corporate Travel',   icon: '🏢', tag: 'GST Billing Ready',     from: 'Custom Quote',   action: 'Corporate Desk',       theme: 'slate',  href: '/services/corporate-travel',   desc: 'GST invoices, flexible monthly employee mobility accounts & premium executive cars.' },
-              { id: 'local-sightseeing',label: 'Local Sightseeing',  icon: '🗺️', tag: 'Kadapa Heritage',       from: 'Call for Fare',  action: 'Discover Kadapa',      theme: 'green',  href: '/services/local-sightseeing',  desc: 'Curated city tours: Ameen Peer Dargah, Pushpagiri, Devuni Kadapa & historic forts.' },
-              { id: 'wedding-travel',   label: 'Wedding & Events',   icon: '💒', tag: 'VIP Fleet',             from: 'VIP Quote',      action: 'Reserve Wedding Fleet',theme: 'rose',   href: '/services/wedding-travel',     desc: 'Decorated Innova Crysta & luxury sedans for weddings, engagements & family events.' },
-            ].map((s, i) => {
-              const ServiceVector = serviceIllustrations[s.id] || LocalCabIllustration;
-              return (
-                <Link
-                  key={s.id}
-                  href={s.href}
-                  className={`${styles.serviceCard} ${styles[`serviceCard--${s.theme}`]}`}
-                  id={`service-${s.id}`}
-                  style={{ '--delay': `${i * 50}ms` }}
-                >
-                  {/* 3D Visual Stage */}
-                  <div className={styles.serviceVisualStage}>
-                    <div className={styles.serviceVectorWrap}>
-                      <ServiceVector size={76} />
-                    </div>
-                    <span className={styles.serviceTag}>{s.tag}</span>
-                  </div>
-
-                  {/* Body */}
-                  <div className={styles.serviceBody}>
-                    <div className={styles.serviceTitleRow}>
-                      <h3 className={styles.serviceName}>{s.label}</h3>
-                      <span className={styles.serviceBadgePill}>{s.from}</span>
-                    </div>
-                    <p className={styles.serviceDesc}>{s.desc}</p>
-
-                    {/* Micro-Action Row */}
-                    <div className={styles.serviceActionRow}>
-                      <span className={styles.serviceActionText}>{s.action}</span>
-                      <span className={styles.serviceArrowCircle}>
-                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-                          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}          </div>
-        </div>
-      </section>
-
-      {/* ══ 5. TRANSPARENT FARES & RATES SECTION WITH INTERACTIVE CALCULATOR ══ */}
-      <section className={`section ${styles.ratesSection}`}>
-        <div className={styles.ratesBg} />
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <div className="section-header">
-            <span className="eyebrow">నమస్కారం · Custom Route &amp; Travel Estimator</span>
-            <h2>Plan Your Route &amp; Get Best Rate</h2>
-            <div className="divider" />
-            <p>రాయలసీమలో నమ్మకమైన ట్రావెల్ పార్టనర్ — Select your destination and car, then connect directly for our best guaranteed all-inclusive rate.</p>
-          </div>
-
-          {/* Interactive Calculator Component */}
-          <FareCalculator />
-        </div>
-      </section>
-
-      {/* ⭐ 6. DYNAMIC GOOGLE BUSINESS REVIEWS & SOCIAL PROOF ⭐ */}
-      <ReviewsMarquee />
-
-      {/* ══ 7. 6 INFOGRAPHIC PILLARS: THE MANA DIFFERENCE ══ */}
-      <section className={`section ${styles.whySection}`}>
-        <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Why Choose MANA</span>
-            <h2>The MANA Standard of Excellence</h2>
-            <div className="divider" />
-            <p>Six foundational commitments built into every single trip we operate across Andhra Pradesh.</p>
-          </div>
-          <div className={styles.whyGrid}>
-            {whyUsInfographics.map((item, i) => {
-              const Graphic = item.Illustration;
-              return (
-                <div key={i} className={styles.whyCard}>
-                  <div className={styles.whyIcon}>
-                    <Graphic size={48} />
-                  </div>
-                  <h3 className={styles.whyTitle}>{item.title}</h3>
-                  <p className={styles.whyDesc}>{item.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ══ 8. VEHICLE OWNER PARTNER BANNER ══ */}
+      {/* ══ 8. FLEET PARTNER SPLIT BANNER ══ */}
       <section className={styles.partnerBanner}>
         <div className={styles.partnerBannerBg} />
         <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <div className={styles.partnerInner}>
             <div className={styles.partnerLeft}>
-              <span className={styles.partnerPill}>Vehicle Owners &amp; Fleet Partners</span>
-              <h2 className={styles.partnerH2}>Own a Vehicle? Earn With MANA.</h2>
+              <span className={styles.partnerPill}>Fleet Partnerships</span>
+              <h2 className={styles.partnerH2}>Own a Car in Kadapa? Attach With MANA.</h2>
               <p className={styles.partnerP}>
-                Attach your car to MANA Tours &amp; Travels. We generate verified, recurring customer bookings — you earn consistent revenue.
-                Transparent settlements, flexible schedule, and formal written agreements.
+                Join our transparent partner network with up to 70% net revenue share on late-model fleets, written legal agreements, and Monday weekly UPI settlements.
               </p>
               <ul className={styles.partnerChecks}>
-                <li>Zero upfront fees, security deposits, or hidden costs</li>
-                <li>Clear written agreement &amp; industry-best 70% partner revenue share</li>
-                <li>Trip-by-trip guaranteed digital UPI settlements</li>
+                <li>Zero joining fee or hidden platform deductions</li>
+                <li>Tiered plans for new cars (70/30) and DCO overflow vehicles</li>
+                <li>Weekly digital statements &amp; 24/7 GPS visibility</li>
               </ul>
             </div>
             <div className={styles.partnerRight}>
-              <Link href="/partner" className="btn btn--charcoal btn--xl" id="partner-cta">
-                <span aria-hidden="true">🚗</span> Attach Your Car Today
+              <Link href="/partner" className="btn btn--primary btn--xl" id="partner-cta">
+                Apply as Fleet Partner
               </Link>
               <p className={styles.partnerContact}>
-                Or call Pavan directly: <a href={`tel:${BUSINESS.phone.pavan}`}>{BUSINESS.phone.pavanDisplay}</a>
+                Direct Fleet Desk: <a href={`tel:${BUSINESS.phone.pavan}`}>{BUSINESS.phone.pavanDisplay}</a>
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 🎬 9. YOUTUBE COMMUNITY CHANNEL ── */}
       <YouTubeChannel />
 
-      {/* ══ 10. INSTANT BOOKING SECTION ══ */}
+      {/* ══ 9. CONCIERGE DISPATCH & DIRECT CHECK-IN ══ */}
       <section className={`section ${styles.bookingSection}`} id="booking-section">
         <div className="container">
-          <div className={styles.bookingInner}>
-            <div className={styles.bookingLeft}>
-              <span className="eyebrow" style={{ display: 'inline-flex', marginBottom: '16px' }}>
-                Instant Booking
-              </span>
-              <h2>Plan Your Journey in 60 Seconds</h2>
-              <div className="divider divider--left" style={{ marginBottom: '24px' }} />
-              <ul className="checklist">
-                <li>Submit your trip details in 60 seconds via the form or WhatsApp</li>
-                <li>Direct WhatsApp confirmation with fare quote within 30 minutes</li>
-                <li>Pay after completion — Cash, UPI, or Bank Transfer accepted</li>
-                <li>Verified chauffeur &amp; vehicle details dispatched before departure</li>
-              </ul>
-
-              <div className={styles.bookingCallBox}>
-                <p className={styles.bookingCallTitle}>Prefer to speak directly?</p>
-                <a href={`tel:${BUSINESS.phone.jyothi}`} className={styles.bookingPhone}>
-                  <span aria-hidden="true">💬</span> {BUSINESS.phone.jyothiDisplay} <span>— Helpdesk (Booking Desk &amp; Quotes)</span>
-                </a>
-                <a href={`tel:${BUSINESS.phone.pavan}`} className={styles.bookingPhone}>
-                  <span aria-hidden="true">📞</span> {BUSINESS.phone.pavanDisplay} <span>— Pavan (Managing Partner · Fleet)</span>
+          <div className={styles.conciergeCard}>
+            <div className={styles.conciergeLeft}>
+              <span className="eyebrow">24/7 Kadapa Dispatch</span>
+              <h2>Ready to Roll? Lock Your Car in 60 Seconds.</h2>
+              <p className={styles.conciergeSub}>
+                Complete our instant 2-minute digital KYC for doorstep key handover, or speak directly with Pavan or Helpdesk for custom outstation quotes.
+              </p>
+              <div className={styles.conciergeActions}>
+                <Link href="/self-drive-kyc" className="btn btn--primary btn--lg">
+                  Start 2-Min Digital KYC
+                </Link>
+                <a href="#booking-form" className="btn btn--ghost btn--lg">
+                  Open Quick Booking Form ↑
                 </a>
               </div>
             </div>
-            <div className={styles.bookingFormWrap}>
-              <BookingForm />
+
+            <div className={styles.bookingCallBox}>
+              <p className={styles.bookingCallTitle}>Direct Kadapa Desks</p>
+              <a href={`tel:${BUSINESS.phone.pavan}`} className={styles.bookingPhone}>
+                <span>{BUSINESS.phone.pavanDisplay}</span>
+                <small>Pavan · Self-Drive &amp; Fleet</small>
+              </a>
+              <a href={`tel:${BUSINESS.phone.jyothi}`} className={styles.bookingPhone}>
+                <span>{BUSINESS.phone.jyothiDisplay}</span>
+                <small>Helpdesk · Outstation &amp; Airports</small>
+              </a>
+              <Link href="/self-drive-agreement" className={styles.agreementTextLink}>
+                Review Official Rental Agreement &amp; Handover Terms →
+              </Link>
             </div>
           </div>
         </div>

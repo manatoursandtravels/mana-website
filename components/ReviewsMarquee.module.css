@@ -5,13 +5,15 @@
 
 /* ── Section wrapper ── */
 .section {
-  background: radial-gradient(ellipse at 50% 0%, #151C2C 0%, #0B0E17 100%);
+  background: #0C0F15;
   position: relative;
   overflow: hidden;
-  padding: clamp(48px, 7vw, 90px) 0 clamp(40px, 5vw, 70px);
+  padding: clamp(56px, 7vw, 96px) 0 clamp(44px, 5.5vw, 76px);
   color: #fff;
   box-sizing: border-box;
   width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 /* Ambient glow orb */

@@ -3,16 +3,16 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 .form {
-  background: rgba(16, 22, 34, 0.88);
-  backdrop-filter: blur(32px) saturate(180%);
-  -webkit-backdrop-filter: blur(32px) saturate(180%);
-  border: 1.5px solid rgba(229, 192, 123, 0.32);
+  background: rgba(16, 20, 29, 0.92);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   border-radius: var(--r-2xl);
   padding: clamp(20px, 2.5vw, 26px);
   display: flex;
   flex-direction: column;
   gap: 11px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75), 0 0 24px rgba(229, 192, 123, 0.15);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
   width: 100%;
 }
 
