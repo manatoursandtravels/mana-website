@@ -320,3 +320,63 @@
     gap: 6px;
   }
 }
+
+/* ─── Hero Booking vs Fleet Partner Mode Switcher ─── */
+.modeTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: rgba(7, 9, 14, 0.72);
+  padding: 4px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 4px;
+}
+
+.modeTabBtn {
+  background: transparent;
+  border: none;
+  color: #94A3B8;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 7px 10px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.modeTabBtn:hover {
+  color: #FFFFFF;
+}
+
+.modeTabBtnActive {
+  background: linear-gradient(135deg, #F3D99B 0%, #E5C07B 100%);
+  color: #07090E;
+  box-shadow: 0 2px 10px rgba(229, 192, 123, 0.35);
+}
+
+.partnerMiniTier {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: var(--r-md);
+  padding: 8px 11px;
+  font-size: 0.76rem;
+  color: #E2E8F0;
+  line-height: 1.4;
+}
+
+.partnerFullLink {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--brass-light);
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 2px;
+}
+
+.partnerFullLink:hover {
+  text-decoration: underline;
+}

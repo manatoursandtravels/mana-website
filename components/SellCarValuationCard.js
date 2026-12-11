@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
 import { buildSellCarWhatsAppMessage } from '@/lib/constants';
 import styles from './SellCarValuationCard.module.css';
 
@@ -97,6 +98,30 @@ export default function SellCarValuationCard() {
                 <div className={styles.stepText}>Instant full settlement via IMPS/NEFT + free legal RTO title transfer.</div>
               </div>
             </div>
+          </div>
+
+          <div
+            style={{
+              marginTop: '18px',
+              padding: '14px 16px',
+              borderRadius: '14px',
+              background: 'rgba(229, 192, 123, 0.1)',
+              border: '1px solid rgba(229, 192, 123, 0.35)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '12px',
+              flexWrap: 'wrap',
+            }}
+          >
+            <div style={{ fontSize: '0.84rem', color: '#E2E8F0', lineHeight: 1.45 }}>
+              <strong style={{ color: '#F3D99B' }}>Want Monthly Income Instead of Selling?</strong>
+              <br />
+              Attach your Sedan, Ertiga, or Innova to MANA &amp; earn up to <strong>70% share (₹30k–₹75k/mo)</strong>.
+            </div>
+            <Link href="/partner" className="btn btn--primary btn--sm" style={{ textDecoration: 'none', whiteSpace: 'nowrap' }}>
+              Attach Car (70% Share) →
+            </Link>
           </div>
         </div>
 

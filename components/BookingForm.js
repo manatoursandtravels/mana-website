@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { SERVICES, buildWhatsAppMessage } from '@/lib/constants';
+import { BUSINESS, SERVICES, buildWhatsAppMessage } from '@/lib/constants';
 import { trackFormSubmission } from '@/lib/analytics';
 import styles from './BookingForm.module.css';
 
@@ -128,6 +128,17 @@ export default function BookingForm({ compact = false, defaultService = '' }) {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [mode, setMode] = useState('book');
+  const [partnerForm, setPartnerForm] = useState({
+    ownerName: '',
+    phone: '',
+    vehicleModel: '',
+    year: '2023',
+    city: 'Kadapa City',
+    driverMode: 'Own Driver / Driver-Cum-Owner',
+  });
+  const [partnerSubmitting, setPartnerSubmitting] = useState(false);
+  const [partnerSubmitted, setPartnerSubmitted] = useState(false);
   const opts = SERVICE_OPTIONS[form.service] || SERVICE_OPTIONS['Self Drive'];
 
   // Keep tripType and vehicleChoice in sync when service changes
@@ -240,16 +251,202 @@ export default function BookingForm({ compact = false, defaultService = '' }) {
     setTimeout(() => setSubmitted(false), 5000);
   };
 
+  const partnerYearNum = parseInt(partnerForm.year, 10) || 2023;
+  const partnerTierLabel =
+    partnerYearNum >= 2021
+      ? 'TIER 1 · 70% Share (₹30k–₹65k/mo)'
+      : partnerYearNum >= 2017
+      ? 'TIER 2 · 65% On-Demand Share'
+      : 'TIER 3 · DCO / Overflow Commission';
+
+  const handlePartnerSubmit = async (e) => {
+    e.preventDefault();
+    if (!partnerForm.ownerName || !partnerForm.phone || !partnerForm.vehicleModel || partnerSubmitting) return;
+
+    setPartnerSubmitting(true);
+    trackFormSubmission('Hero Fleet Partner Quick Apply', `${partnerForm.vehicleModel} (${partnerForm.year})`);
+
+    try {
+      await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: partnerForm.ownerName,
+          phone: partnerForm.phone,
+          service: 'Fleet Partner Attachment (Quick Apply)',
+          tripType: partnerForm.driverMode,
+          vehicleChoice: `${partnerForm.vehicleModel} (${partnerForm.year})`,
+          pickup: `${partnerForm.vehicleModel} (${partnerForm.year}) — ${partnerForm.city}`,
+          destination: partnerTierLabel,
+          estimatedPrice: partnerTierLabel,
+          notes: `Hero Quick Attach | City: ${partnerForm.city} | Mode: ${partnerForm.driverMode}`,
+          sourceUrl: typeof window !== 'undefined' ? window.location.pathname : '/',
+        }),
+      });
+    } catch {}
+
+    const waText = [
+      `*Quick Fleet Partner Attachment Inquiry — MANA Tours*`,
+      `*Owner:* ${partnerForm.ownerName}`,
+      `*Phone:* ${partnerForm.phone}`,
+      `*Vehicle:* ${partnerForm.vehicleModel} (${partnerForm.year} Model)`,
+      `*Base City:* ${partnerForm.city}`,
+      `*Driver Mode:* ${partnerForm.driverMode}`,
+      `*Eligible Tier:* ${partnerTierLabel}`,
+    ].join('\n');
+
+    setPartnerSubmitting(false);
+    setPartnerSubmitted(true);
+    window.open(`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(waText)}`, '_blank', 'noopener,noreferrer');
+    setTimeout(() => setPartnerSubmitted(false), 6000);
+  };
+
   const today = new Date().toISOString().split('T')[0];
 
   return (
-    <form className={`${styles.form} ${compact ? styles.compact : ''}`} onSubmit={handleSubmit} id="booking-form">
+    <form
+      className={`${styles.form} ${compact ? styles.compact : ''}`}
+      onSubmit={mode === 'partner' && !compact ? handlePartnerSubmit : handleSubmit}
+      id="booking-form"
+    >
       {!compact && (
-        <div className={styles.formHeader}>
-          <h3 className={styles.formTitle}>Book a Journey</h3>
-          <p className={styles.formSubtitle}>Instant WhatsApp quote • Reliable travel with zero hidden costs</p>
-        </div>
+        <>
+          <div className={styles.modeTabs} role="tablist" aria-label="Booking or Fleet Partner">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'book'}
+              onClick={() => setMode('book')}
+              className={`${styles.modeTabBtn} ${mode === 'book' ? styles.modeTabBtnActive : ''}`}
+            >
+              🚗 Book / Rent Car
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'partner'}
+              onClick={() => setMode('partner')}
+              className={`${styles.modeTabBtn} ${mode === 'partner' ? styles.modeTabBtnActive : ''}`}
+            >
+              🤝 Attach Car (70%)
+            </button>
+          </div>
+          <div className={styles.formHeader}>
+            <h3 className={styles.formTitle}>
+              {mode === 'partner' ? 'Attach Your Car & Earn Monthly' : 'Book a Journey'}
+            </h3>
+            <p className={styles.formSubtitle}>
+              {mode === 'partner'
+                ? '70% Tier-1 revenue share • ₹0 joining fee • Monday UPI payouts'
+                : 'Instant WhatsApp quote • Reliable travel with zero hidden costs'}
+            </p>
+          </div>
+        </>
       )}
+
+      {mode === 'partner' && !compact ? (
+        <>
+          <div className={styles.row2}>
+            <div className="form-group">
+              <label className="form-label">Car Make &amp; Model *</label>
+              <input
+                className="form-input"
+                type="text"
+                required
+                placeholder="e.g. Ertiga / Verna / Dzire"
+                value={partnerForm.vehicleModel}
+                onChange={(e) => setPartnerForm((p) => ({ ...p, vehicleModel: e.target.value }))}
+              />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Model Year *</label>
+              <select
+                className="form-input"
+                value={partnerForm.year}
+                onChange={(e) => setPartnerForm((p) => ({ ...p, year: e.target.value }))}
+              >
+                {['2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015', '2014', '2013', '2012'].map((y) => (
+                  <option key={y} value={y}>
+                    {y} Model
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className={styles.row2}>
+            <div className="form-group">
+              <label className="form-label">Base City / Hub *</label>
+              <select
+                className="form-input"
+                value={partnerForm.city}
+                onChange={(e) => setPartnerForm((p) => ({ ...p, city: e.target.value }))}
+              >
+                <option value="Kadapa City">Kadapa City</option>
+                <option value="Proddatur">Proddatur</option>
+                <option value="Pulivendula">Pulivendula</option>
+                <option value="Tirupati (AP03)">Tirupati / Chittoor (AP03)</option>
+                <option value="Kurnool / Adoni">Kurnool / Adoni</option>
+                <option value="Other AP / TS">Other AP / TS</option>
+              </select>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Driver Mode *</label>
+              <select
+                className="form-input"
+                value={partnerForm.driverMode}
+                onChange={(e) => setPartnerForm((p) => ({ ...p, driverMode: e.target.value }))}
+              >
+                <option value="Own Driver / Driver-Cum-Owner">Own Driver / DCO</option>
+                <option value="Provide Car to MANA Hub">Attach to Hub (No Driver)</option>
+              </select>
+            </div>
+          </div>
+
+          <div className={styles.row2}>
+            <div className="form-group">
+              <label className="form-label">Owner Name *</label>
+              <input
+                className="form-input"
+                type="text"
+                required
+                placeholder="Your full name"
+                value={partnerForm.ownerName}
+                onChange={(e) => setPartnerForm((p) => ({ ...p, ownerName: e.target.value }))}
+              />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Phone (WhatsApp) *</label>
+              <input
+                className="form-input"
+                type="tel"
+                required
+                placeholder="+91 98857 XXXXX"
+                value={partnerForm.phone}
+                onChange={(e) => setPartnerForm((p) => ({ ...p, phone: e.target.value }))}
+              />
+            </div>
+          </div>
+
+          <div className={styles.partnerMiniTier}>
+            <strong>Eligible Plan:</strong> {partnerTierLabel}
+          </div>
+
+          <button
+            type="submit"
+            disabled={partnerSubmitting}
+            className={`btn btn--primary btn--lg ${styles.submitBtn}`}
+            id="submit-hero-partner"
+          >
+            {partnerSubmitted ? '✅ Sent! Opening WhatsApp...' : partnerSubmitting ? 'Sending...' : '🚗 Submit Car for 70% Plan →'}
+          </button>
+
+          <Link href="/partner" className={styles.partnerFullLink}>
+            Calculate Monthly Income &amp; Inspect Full Agreement →
+          </Link>
+        </>
+      ) : (
+        <>
 
       {/* Row 1: Service Type & Dynamic Trip / Duration */}
       <div className={styles.row2}>
@@ -568,6 +765,8 @@ export default function BookingForm({ compact = false, defaultService = '' }) {
       <p className={styles.submitNote}>
         Direct confirmation with 24/7 Helpdesk • Instant Support
       </p>
+        </>
+      )}
     </form>
   );
 }

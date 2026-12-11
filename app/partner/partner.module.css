@@ -444,3 +444,136 @@
   .formRow { grid-template-columns: 1fr; }
   .earningsTable { display: block; overflow-x: auto; }
 }
+
+
+/* ─── INTERACTIVE PARTNER EARNINGS CALCULATOR & BILINGUAL BAR ─── */
+.calcBox {
+  background: rgba(16, 22, 34, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(229, 192, 123, 0.35);
+  border-radius: var(--r-3xl);
+  padding: clamp(22px, 3vw, 34px);
+  margin-bottom: 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.calcGrid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(20px, 3vw, 36px);
+  align-items: center;
+}
+
+.calcControls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.calcControlFull {
+  grid-column: 1 / -1;
+}
+
+.daysRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dayBtn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #CBD5E1;
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dayBtn:hover {
+  border-color: var(--brass);
+  color: #FFFFFF;
+}
+
+.dayBtnActive {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: #07090E;
+  font-weight: 800;
+}
+
+.calcResult {
+  background: linear-gradient(145deg, rgba(229, 192, 123, 0.14), rgba(11, 15, 23, 0.92));
+  border: 1.5px solid rgba(229, 192, 123, 0.45);
+  border-radius: var(--r-2xl);
+  padding: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calcResultLabel {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+}
+
+.calcResultAmount {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 900;
+  color: #FFFFFF;
+  line-height: 1.1;
+}
+
+.calcResultMeta {
+  font-size: 0.82rem;
+  color: #CBD5E1;
+  line-height: 1.5;
+}
+
+.faqGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.langToggle {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(229, 192, 123, 0.3);
+  border-radius: var(--r-pill);
+  padding: 3px;
+  gap: 4px;
+}
+
+.langBtn {
+  background: transparent;
+  border: none;
+  color: #94A3B8;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+
+.langBtnActive {
+  background: var(--brass);
+  color: #07090E;
+}
+
+@media (max-width: 1100px) {
+  .calcGrid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .faqGrid { grid-template-columns: 1fr; }
+  .calcControls { grid-template-columns: 1fr; }
+}

@@ -16,6 +16,7 @@ const SERVICES_LINKS = [
   { href: '/services/corporate-travel', label: 'Corporate Travel',   icon: '🏢', desc: 'GST invoices, accounts'    },
   { href: '/services/local-sightseeing',label: 'Local Sightseeing',  icon: '🗺️', desc: 'Kadapa city tours'         },
   { href: '/services/wedding-travel',   label: 'Wedding & Events',   icon: '💒', desc: 'Fleet for special days'    },
+  { href: '/partner',                   label: 'Attach Your Car',    icon: '🤝', desc: 'Earn ₹30k–₹75k/mo (70%)'   },
 
   { href: '/used-cars#sell-car-section',label: 'Certified Used Cars',icon: '🚘', desc: 'Sell your car & verified fleet' },
 ];
