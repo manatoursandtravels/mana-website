@@ -148,7 +148,7 @@ export async function POST(request) {
           return NextResponse.json({ success: false, error: 'messageText is required' }, { status: 400 });
         }
 
-        const result = processCustomerInbound({ phone, name, messageText });
+        const result = await processCustomerInbound({ phone, name, messageText });
         return NextResponse.json({
           success: true,
           message: 'Inbound message processed',

@@ -170,7 +170,7 @@ async function startWhatsAppGateway() {
       console.log(`📩 [MANA WA Gateway] Inbound from +${senderPhone} (${senderName}): "${text}"`);
 
       try {
-        const result = processCustomerInbound({
+        const result = await processCustomerInbound({
           phone: `+${senderPhone}`,
           name: senderName,
           messageText: text,
