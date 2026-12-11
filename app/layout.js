@@ -7,6 +7,7 @@ import ServiceWorkerRegister from '@/components/ServiceWorkerRegister';
 import PWAInstallBanner from '@/components/PWAInstallBanner';
 import { GA_TRACKING_ID } from '@/lib/analytics';
 import { SEO_KEYWORDS_FLAT } from '@/lib/constants';
+import liveReviewsData from '@/data/google_reviews.json';
 
 export const viewport = {
   themeColor: '#0B1B3D',
@@ -153,8 +154,8 @@ export default function RootLayout({ children }) {
                   },
                   aggregateRating: {
                     '@type': 'AggregateRating',
-                    ratingValue: '5.0',
-                    reviewCount: '23',
+                    ratingValue: String((liveReviewsData?.overallRating || 5.0).toFixed(1)),
+                    reviewCount: String(liveReviewsData?.reviewCount || liveReviewsData?.reviews?.length || 23),
                     bestRating: '5',
                     worstRating: '1',
                   },

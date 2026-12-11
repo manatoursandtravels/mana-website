@@ -92,9 +92,28 @@ async function scrapeWithPuppeteer() {
     await page.setViewport({ width: 1280, height: 800 });
 
     await page.goto(MAPS_URL, { waitUntil: 'networkidle2', timeout: 45000 });
+    await new Promise((r) => setTimeout(r, 2500));
 
-    // Wait a brief moment for dynamic elements to initialize
-    await new Promise((r) => setTimeout(r, 2000));
+    // Extract overall rating and total Google review count from overview / header
+    const profileMeta = await page.evaluate(() => {
+      let totalCount = null;
+      let overallRating = null;
+      const countButtons = Array.from(document.querySelectorAll('button, span'));
+      for (const el of countButtons) {
+        const txt = (el.getAttribute('aria-label') || el.textContent || '').trim();
+        const m = txt.match(/(\d[\d,]*)\s+reviews?/i);
+        if (m) {
+          const parsed = parseInt(m[1].replace(/,/g, ''), 10);
+          if (parsed && (!totalCount || parsed > totalCount)) totalCount = parsed;
+        }
+      }
+      const ratingEl = document.querySelector('div.F7nice span[aria-hidden="true"], span.ceNzKf');
+      if (ratingEl) {
+        const rVal = parseFloat((ratingEl.textContent || ratingEl.getAttribute('aria-label') || '').trim());
+        if (Number.isFinite(rVal) && rVal > 0 && rVal <= 5) overallRating = rVal;
+      }
+      return { totalCount, overallRating };
+    });
 
     // Check if Reviews button/tab exists and click it
     const reviewsBtnSelector = 'button[aria-label*="Reviews"], button[aria-label*="reviews"], [data-tab-index="1"]';
@@ -105,26 +124,74 @@ async function scrapeWithPuppeteer() {
       await new Promise((r) => setTimeout(r, 3000));
     }
 
-    // Scroll reviews container to trigger lazy loading
-    console.log('[ReviewSync] Scrolling reviews panel...');
-    await page.evaluate(async () => {
-      const scrollable =
-        document.querySelector('.m6QErb.DxyBCb.kA9Krc.iPswkf') ||
-        document.querySelector('.m6QErb.DxyBCb.kA9KIf.dS8AEf') ||
-        document.querySelector('div[role="region"]') ||
-        document.querySelector('div[tabindex="-1"]');
-      if (scrollable) {
-        for (let i = 0; i < 5; i++) {
-          scrollable.scrollTop = scrollable.scrollHeight;
-          await new Promise((res) => setTimeout(res, 1200));
+    // Attempt to sort by Newest so latest reviews always load at the top
+    try {
+      const sortBtn = await page.$('button[aria-label*="Sort reviews"], button[data-value="Sort"]');
+      if (sortBtn) {
+        await sortBtn.click();
+        await new Promise((r) => setTimeout(r, 900));
+        await page.evaluate(() => {
+          const items = Array.from(document.querySelectorAll('[role="menuitemradio"], [role="menuitem"], li'));
+          const newest = items.find((el) => /newest/i.test(el.textContent || ''));
+          if (newest) newest.click();
+        });
+        await new Promise((r) => setTimeout(r, 2500));
+      }
+    } catch {}
+
+    // Also try re-reading total count on Reviews tab if not found earlier
+    const tabMeta = await page.evaluate(() => {
+      let totalCount = null;
+      const els = Array.from(document.querySelectorAll('.jANrlb, .fontBodySmall, button, span'));
+      for (const el of els) {
+        const txt = (el.getAttribute('aria-label') || el.textContent || '').trim();
+        const m = txt.match(/(\d[\d,]*)\s+reviews?/i);
+        if (m) {
+          const parsed = parseInt(m[1].replace(/,/g, ''), 10);
+          if (parsed && (!totalCount || parsed > totalCount)) totalCount = parsed;
         }
       }
+      return totalCount;
     });
+    const liveTotalCount = Math.max(profileMeta.totalCount || 0, tabMeta || 0) || null;
+
+    // Scroll reviews container deeply using last-card scrollIntoView (resilient to Maps class changes)
+    console.log('[ReviewSync] Scrolling reviews panel...');
+    await page.evaluate(async () => {
+      let prevCount = 0;
+      for (let i = 0; i < 20; i++) {
+        const cards = document.querySelectorAll('.jftiOk, .jJc9Ad, div[data-review-id]');
+        if (cards.length > 0) {
+          cards[cards.length - 1].scrollIntoView({ behavior: 'instant', block: 'end' });
+        }
+        const scrollable =
+          document.querySelector('.m6QErb.DxyBCb.kA9Krc.iPswkf') ||
+          document.querySelector('.m6QErb.DxyBCb.kA9KIf.dS8AEf') ||
+          document.querySelector('div[role="main"] .m6QErb.DxyBCb') ||
+          document.querySelector('div[role="region"]');
+        if (scrollable) {
+          scrollable.scrollTop = scrollable.scrollHeight;
+        }
+        await new Promise((res) => setTimeout(res, 1100));
+        const newCards = document.querySelectorAll('.jftiOk, .jJc9Ad, div[data-review-id]');
+        if (i > 4 && newCards.length === prevCount) {
+          // One extra wait to confirm end of list
+          await new Promise((res) => setTimeout(res, 900));
+          const finalCheck = document.querySelectorAll('.jftiOk, .jJc9Ad, div[data-review-id]');
+          if (finalCheck.length === prevCount) break;
+        }
+        prevCount = newCards.length;
+      }
+      // Expand any truncated "More" links on reviews/responses
+      document.querySelectorAll('button.w8nwRe, button[aria-label="See more"]').forEach((btn) => {
+        try { btn.click(); } catch {}
+      });
+    });
+    await new Promise((r) => setTimeout(r, 800));
 
     // Extract review cards
     const scrapedReviews = await page.evaluate(() => {
       const results = [];
-      // Google Maps review card selectors
       const cards = document.querySelectorAll('.jftiOk, .jJc9Ad, div[data-review-id]');
 
       cards.forEach((card) => {
@@ -146,11 +213,20 @@ async function scrapeWithPuppeteer() {
           const textEl = card.querySelector('.wiI7pd, .MyEned, [class*="snippet"]');
           const text = textEl ? textEl.textContent.trim() : '';
 
-          const ownerRespEl = card.querySelector('.CDe7pd, [class*="response"], .wiI7pd + div');
-          const ownerResponse = ownerRespEl ? ownerRespEl.textContent.trim() : null;
+          const ownerRespEl = card.querySelector('.CDe7pd .wiI7pd, .CDe7pd, [class*="response"]');
+          let ownerResponse = ownerRespEl ? ownerRespEl.textContent.trim() : null;
+          if (ownerResponse) {
+            ownerResponse = ownerResponse.replace(/^Response from the owner\s+[\w\s]+ago/i, '').trim();
+          }
 
-          if (name && text) {
-            results.push({ name, rating, date, text, ownerResponse });
+          if (name && (text || rating)) {
+            results.push({
+              name,
+              rating,
+              date,
+              text: text || `Rated ${rating} stars on Google Maps.`,
+              ownerResponse,
+            });
           }
         } catch {}
       });
@@ -158,9 +234,9 @@ async function scrapeWithPuppeteer() {
       return results;
     });
 
-    console.log(`[ReviewSync] Extracted ${scrapedReviews.length} reviews from live page.`);
+    console.log(`[ReviewSync] Extracted ${scrapedReviews.length} reviews from live page (Google total: ${liveTotalCount ?? 'N/A'}).`);
     await browser.close();
-    return scrapedReviews;
+    return { reviews: scrapedReviews, totalCount: liveTotalCount, overallRating: profileMeta.overallRating };
   } catch (err) {
     console.warn('[ReviewSync] Live browser scrape encountered an issue:', err.message);
     if (browser) {
@@ -168,7 +244,7 @@ async function scrapeWithPuppeteer() {
         await browser.close();
       } catch {}
     }
-    return [];
+    return { reviews: [], totalCount: null, overallRating: null };
   }
 }
 
@@ -183,8 +259,8 @@ async function run() {
     location: 'Kadapa, Andhra Pradesh (Rayalaseema)',
     placeId: PLACE_ID,
     overallRating: 5.0,
-    reviewCount: 17,
-    totalReviewsCount: '17 Verified 5.0 ★ Google Business Reviews',
+    reviewCount: 23,
+    totalReviewsCount: '23 Verified 5.0 ★ Google Business Reviews',
     reviews: [],
   };
 
@@ -199,20 +275,21 @@ async function run() {
   }
 
   // Attempt live scrape
-  const liveReviews = await scrapeWithPuppeteer();
+  const { reviews: liveReviews, totalCount: liveTotalCount, overallRating: liveRating } = await scrapeWithPuppeteer();
 
   const existingReviews = currentData.reviews || [];
   let addedCount = 0;
 
   liveReviews.forEach((liveRev) => {
-    // Check if this reviewer already exists
-    const duplicate = existingReviews.some((r) => {
+    const existingMatch = existingReviews.find((r) => {
       const nameMatch = r.name.toLowerCase() === liveRev.name.toLowerCase();
-      const snippetMatch = r.text.slice(0, 30).toLowerCase() === liveRev.text.slice(0, 30).toLowerCase();
+      const snippetMatch =
+        liveRev.text.length > 15 &&
+        r.text.slice(0, 30).toLowerCase() === liveRev.text.slice(0, 30).toLowerCase();
       return nameMatch || snippetMatch;
     });
 
-    if (!duplicate) {
+    if (!existingMatch) {
       const cat = detectCategory(liveRev.text);
       const newReviewObj = {
         id: `gr-live-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
@@ -232,17 +309,29 @@ async function run() {
 
       existingReviews.unshift(newReviewObj);
       addedCount++;
+    } else if (!existingMatch.ownerResponse && liveRev.ownerResponse) {
+      existingMatch.ownerResponse = liveRev.ownerResponse;
     }
   });
 
+  const finalReviewCount = Math.max(
+    liveTotalCount || 0,
+    currentData.reviewCount || 0,
+    existingReviews.length
+  );
+  const finalRating = liveRating || currentData.overallRating || 5.0;
+
   currentData.reviews = existingReviews;
+  currentData.overallRating = finalRating;
+  currentData.reviewCount = finalReviewCount;
+  currentData.totalReviewsCount = `${finalReviewCount} Verified ${finalRating.toFixed(1)} ★ Google Business Reviews`;
   currentData.lastSynced = new Date().toISOString();
   currentData.placeId = PLACE_ID;
 
   // Save to file
   fs.writeFileSync(DATA_FILE, JSON.stringify(currentData, null, 2), 'utf8');
 
-  console.log(`[ReviewSync] Sync Complete! Total Reviews: ${existingReviews.length} (+${addedCount} new added).`);
+  console.log(`[ReviewSync] Sync Complete! Stored: ${existingReviews.length}, Google Total Count: ${finalReviewCount} (+${addedCount} new added).`);
   console.log(`[ReviewSync] Output saved to: ${DATA_FILE}`);
   console.log('====================================================\n');
 }

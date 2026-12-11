@@ -163,6 +163,8 @@ function MarqueeRow({ reviews, direction = 'left', speed = 32 }) {
 /* ─── Main exported component ─── */
 export default function ReviewsMarquee() {
   const [row1, row2] = splitRows(activeReviews);
+  const totalReviewCount = liveReviewsData?.reviewCount || activeReviews.length;
+  const overallRating = (liveReviewsData?.overallRating || 5.0).toFixed(1);
 
   return (
     <section className={styles.section} id="google-reviews" aria-label="Customer Reviews">
@@ -174,7 +176,7 @@ export default function ReviewsMarquee() {
         {/* Google verified pill */}
         <div className={styles.headerGooglePill}>
           <GoogleGIcon size={16} />
-          <span className={styles.pillRating}>5.0</span>
+          <span className={styles.pillRating}>{overallRating}</span>
           <span className={styles.pillStars}>★★★★★</span>
           <span className={styles.pillDivider} />
           <span className={styles.pillLabel}>Google Verified Business</span>
@@ -191,12 +193,12 @@ export default function ReviewsMarquee() {
         {/* Stats row */}
         <div className={styles.statsRow}>
           <div className={styles.stat}>
-            <span className={styles.statNum}>5.0</span>
+            <span className={styles.statNum}>{overallRating}</span>
             <span className={styles.statLabel}>Rating</span>
           </div>
           <div className={styles.statDivider} />
           <div className={styles.stat}>
-            <span className={styles.statNum}>17</span>
+            <span className={styles.statNum}>{totalReviewCount}</span>
             <span className={styles.statLabel}>Google Reviews</span>
           </div>
           <div className={styles.statDivider} />
@@ -236,7 +238,7 @@ export default function ReviewsMarquee() {
           id="cta-view-google-reviews-marquee"
         >
           <GoogleGIcon size={15} />
-          <span>View All 17 Reviews on Google ↗</span>
+          <span>View All {totalReviewCount} Reviews on Google ↗</span>
         </a>
         <a
           href={liveReviewsData.googleReviewWriteUrl || GOOGLE_REVIEWS_DATA.googleReviewWriteUrl}
