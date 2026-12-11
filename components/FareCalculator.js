@@ -11,6 +11,7 @@ const ROUTES = [
   { id: 'chennai', name: 'Chennai (City / Central)', distance: '~260 km' },
   { id: 'gandikota', name: 'Gandikota (Grand Canyon of India)', distance: '~120 km' },
   { id: 'srisailam', name: 'Srisailam (Mallikarjuna Swamy)', distance: '~220 km' },
+  { id: 'adoni', name: 'Adoni / Kurnool (Intercity Rental)', distance: '~205 km' },
   { id: 'belum', name: 'Belum Caves (Historic Caves)', distance: '~110 km' },
   { id: 'local-4hr', name: 'Kadapa Local (4 Hrs / 40 km)', distance: '40 km' },
   { id: 'local-8hr', name: 'Kadapa Local (8 Hrs / 80 km)', distance: '80 km' },

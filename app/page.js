@@ -12,11 +12,15 @@ import { BUSINESS } from '@/lib/constants';
 import styles from './page.module.css';
 
 export const metadata = {
-  title: 'MANA Tours & Travels Kadapa | #1 Self-Drive SUVs & Executive Cabs',
+  title: 'MANA Tours & Travels Kadapa | #1 Car Travels in Kadapa & Self-Drive SUVs',
   description:
-    'Book Kadapa’s #1 rated cab service & self-drive cars. Rent the Stealth Black Mahindra XUV 3XO SUV, Ertiga VXi & Sedans from ₹1,499/day with 0% fuel markup, or book Tirupati, Bangalore & Hyderabad airport taxis. Call +91 99083 00718.',
+    'Book MANA Tours & Travels — #1 car travels in Kadapa & self-drive car rentals. Rent the Black Mahindra XUV 3XO SUV, Ertiga VXi (₹2,500/d) & Sedans from ₹1,499/day with 0% fuel markup, or book Adoni, Tirupati, Bangalore & Hyderabad cabs. Call +91 99083 00718.',
   keywords: [
+    'car travels in kadapa',
+    'mana',
+    'mana tours and travels kadapa',
     'self drive cars in kadapa',
+    'adoni to kadapa rental car price',
     'car rental kadapa',
     'cab service in kadapa',
     'taxi service in kadapa',
@@ -204,7 +208,7 @@ export default function HomePage() {
             </h1>
 
             <p className={styles.heroP}>
-              Self-drive SUVs, 7-seater Ertigas, and executive chauffeur cabs built around transparent pricing. Zero fuel markup, 2-minute digital KYC, and doorstep delivery across Kadapa.
+              Rated 5.0 ★ for car travels in Kadapa — self-drive SUVs, 7-seater Ertigas, and executive chauffeur cabs across Rayalaseema (Adoni, Kurnool, Tirupati, BLR &amp; HYD). Zero fuel markup and 2-minute digital KYC.
             </p>
 
             <div className={styles.heroCtas}>

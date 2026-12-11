@@ -11,6 +11,7 @@ const popularRoutes = [
   { label: 'Kadapa → Gandikota (Canyon)', href: '/routes/kadapa-gandikota-tour', tag: 'Day Tour' },
   { label: 'Kadapa → Srisailam (Jyotirlinga)', href: '/routes/kadapa-srisailam-cab', tag: 'Pilgrimage' },
   { label: 'Kadapa → Belum Caves', href: '/routes/kadapa-belum-caves', tag: 'Heritage' },
+  { label: 'Adoni ↔ Kadapa Rental Car', href: '/routes/adoni-to-kadapa-cab', tag: 'Intercity' },
   { label: 'Kadapa → Ooty (Nilgiris)', href: '/routes/kadapa-ooty-tour', tag: 'Holiday' },
   { label: 'Kadapa → Goa (Beach Holiday)', href: '/routes/kadapa-goa-tour', tag: 'Vacation' },
 ];
@@ -228,7 +229,7 @@ export default function Footer() {
                 <span>📍 Kadapa &amp; Rayalaseema Local Service Coverage</span>
               </div>
               <p className={styles.geoDesc}>
-                Providing 24/7 on-demand cab pickups, fixed airport transfers, self-drive car rentals, and temple darshan drops across Kadapa City (Seven Roads, Devuni Kadapa, RIMS, Railway Station, Yerramukkapalli, Rajiv Marg), Proddatur, Pulivendula, Rayachoty, Badvel, Jammalamadugu, Maidukur, Rajampet, Tirupati, Gandikota, and Srisailam.
+                Providing 24/7 on-demand car travels in Kadapa, fixed airport transfers, self-drive car rentals, and intercity cabs across Kadapa City (Seven Roads, Devuni Kadapa, RIMS, Railway Station, Yerramukkapalli, Rajiv Marg), Proddatur, Pulivendula, Rayachoty, Badvel, Jammalamadugu, Maidukur, Rajampet, Adoni, Kurnool, Nandyal, Tirupati, Gandikota, and Srisailam.
               </p>
             </div>
 

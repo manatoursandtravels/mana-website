@@ -20,7 +20,7 @@ export default function sitemap() {
     'kadapa-tirupati-cab', 'kadapa-hyderabad-cab', 'kadapa-bangalore-cab',
     'kadapa-chennai-cab', 'kadapa-gandikota-tour', 'kadapa-srisailam-cab',
     'kadapa-belum-caves', 'kadapa-ooty-tour', 'kadapa-goa-tour',
-    'proddatur-cab', 'pulivendula-cab', 'rayachoty-cab',
+    'proddatur-cab', 'pulivendula-cab', 'rayachoty-cab', 'adoni-to-kadapa-cab',
   ];
 
 
